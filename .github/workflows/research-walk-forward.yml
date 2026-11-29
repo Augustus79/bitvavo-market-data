@@ -1,0 +1,29 @@
+name: Historical walk-forward
+on:
+  push:
+    branches: ['research/historical-backtest-v1']
+    paths: ['research/walk-forward.mjs','.github/workflows/research-walk-forward.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46146959902
+          github-token: ${{ github.token }}
+          pattern: long-history-*
+          path: input
+      - run: node --check research/walk-forward.mjs
+      - run: node research/walk-forward.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: walk-forward-report
+          path: walk-forward-report.json
