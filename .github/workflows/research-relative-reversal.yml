@@ -1,0 +1,28 @@
+name: Historical relative reversal
+on:
+  push:
+    branches: ['research/historical-backtest-v1']
+    paths: ['research/relative-reversal.mjs','.github/workflows/research-relative-reversal.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46146959902
+          github-token: ${{ github.token }}
+          pattern: long-history-*
+          path: input
+      - run: node --check research/relative-reversal.mjs
+      - run: node research/relative-reversal.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: relative-reversal-report
+          path: relative-reversal-report.json
