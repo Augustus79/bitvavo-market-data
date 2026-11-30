@@ -46,8 +46,9 @@ def select_signals(rows):
     return sorted(signals, key=lambda signal: (signal[0], -signal[2], signal[1]))
 
 
-def simulate(signals, prices, capital, fee, friction, start=START, end=END, haircut=0):
+def simulate(signals, prices, capital, fee, friction, start=START, end=END, haircut=0, core_targets=None, core_weight=0):
     cash = peak = equity = capital
+    core_qty = core_mark = core_cash_flow = 0.
     drawdown = 0
     active = {}
     arrivals = defaultdict(list)
@@ -103,13 +104,36 @@ def simulate(signals, prices, capital, fee, friction, start=START, end=END, hair
         # Use the last observable close for existing inventory when sizing at the open.
         sizing_equity = cash + sum(p['quantity'] * p['last'] * exit_multiplier
                                    for p in active.values())
+        if core_targets is not None:
+            btc = prices['BTC-EUR'].get(timestamp)
+            day = 24 * HOUR
+            if btc and timestamp in core_targets:
+                target = core_weight * core_targets[timestamp]
+                opening = btc[1]
+                total = sizing_equity + core_qty * opening
+                delta = total * target - core_qty * opening
+                if ((timestamp - start) % (7 * day) == 0 or target == 0) and abs(delta) >= total * .05:
+                    turnover = 0.
+                    if delta < 0:
+                        sold = min(core_qty, -delta / opening)
+                        core_qty -= sold
+                        turnover = sold * opening * exit_multiplier
+                    elif 'BTC-EUR' not in active:
+                        turnover = -min(cash, delta * entry_multiplier)
+                        core_qty -= turnover / (opening * entry_multiplier)
+                    cash += turnover
+                    core_cash_flow += turnover
+                    stats['core_adjustments'] += int(turnover != 0)
+            if btc:
+                core_mark = btc[4]
+            sizing_equity += core_qty * (btc[1] if btc else core_mark)
         waiting = []
         for signal in pending + arrivals.get(timestamp, []):
             signal_time, market, _, missing_label = signal
             if timestamp >= signal_time + HORIZON:
                 refusals['no_entry_before_deadline'] += 1
                 continue
-            if market in active:
+            if market in active or (market == 'BTC-EUR' and core_qty > 0):
                 refusals['same_asset'] += 1
                 continue
             if len(active) >= 2:
@@ -151,7 +175,7 @@ def simulate(signals, prices, capital, fee, friction, start=START, end=END, hair
 
         stats['unpriced_portfolio_hours'] += int(any(p['interrupted'] for p in active.values()))
         equity = cash + sum(p['quantity'] * p['last'] * exit_multiplier
-                            * (1 - haircut if p['interrupted'] else 1) for p in active.values())
+                            * (1 - haircut if p['interrupted'] else 1) for p in active.values()) + core_qty * core_mark * exit_multiplier
         peak = max(peak, equity)
         drawdown = max(drawdown, 1 - equity / peak)
         when = datetime.fromtimestamp((timestamp + HOUR - 1) / 1000, timezone.utc)
@@ -162,7 +186,7 @@ def simulate(signals, prices, capital, fee, friction, start=START, end=END, hair
     assert stats['entries'] + sum(refusals.values()) == len(signals)
     assert stats['entries'] == len(trade_log) + len(active)
     assert abs(cash + sum(p['stake'] for p in active.values()) - capital
-               - sum(realized.values())) < 1e-7
+               - sum(realized.values()) - core_cash_flow) < 1e-7
 
     def periods(snapshots):
         prior = capital
@@ -172,7 +196,7 @@ def simulate(signals, prices, capital, fee, friction, start=START, end=END, hair
             prior = value
         return result
 
-    return dict(finalEquity=equity, finalCash=cash, openPositions=len(active),
+    return dict(finalEquity=equity, finalCash=cash, openPositions=len(active), coreUnits=core_qty,
                 annualizedPct=100 * ((equity / capital) ** (365.25 * 24 * HOUR / (end - start)) - 1),
                 hourlyDrawdownPct=100 * drawdown, refused=sum(refusals.values()),
                 refusals=dict(refusals), gapLoss=gap_loss, stats=dict(stats),
