@@ -1,0 +1,33 @@
+name: Historical ML portfolio audit
+on:
+  push:
+    branches: ['research/historical-backtest-v1']
+    paths: ['.github/workflows/research-ml-portfolio-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46442908039
+          github-token: ${{ github.token }}
+          name: ml-portfolio-report
+      - run: |
+          python - <<'PY'
+          import json
+          r=json.load(open('ml-portfolio-report.json'))['results']
+          assert len(r)==960
+          def compact(x): return {k:v for k,v in x.items() if k!='monthly'}
+          subset=[x for x in r if x['capital']==3000 and x['compound']]
+          report={'count':len(r),'bestByCost':{},'fixedAllocation':{},'riskFrontier':{}}
+          for cost in [.0025,.006,.01]:
+              a=[x for x in subset if x['cost']==cost]
+              report['bestByCost'][str(cost)]=[compact(x) for x in sorted(a,key=lambda x:-x['cagrPct'])[:5]]
+              report['riskFrontier'][str(cost)]={str(cap):compact(max([x for x in a if x['realizedDrawdownPct']<=cap],key=lambda x:x['cagrPct'],default={})) for cap in [10,15,20,30]}
+              b=[x for x in r if x['capital']==3000 and not x['compound'] and x['cost']==cost]
+              report['fixedAllocation'][str(cost)]=[compact(x) for x in sorted(b,key=lambda x:-x['meanMonthlyPnl'])[:3]]
+          print(json.dumps(report,indent=2))
+          PY
