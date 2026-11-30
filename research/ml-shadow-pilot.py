@@ -68,8 +68,12 @@ def main():
     ledger['self_test']()
     observed_at = max((book['observedAt'] for book in books.values()), default=snapshot['started'])
     observation = dict(at=observed_at, slot=snapshot['slot'], books=books,
-                       signals=[[row['market'], row['score']] for row in diagnostics])
+                       signals=[[row['market'], row['score']] for row in diagnostics],
+                       day=snapshot['day'], coreTarget=snapshot['coreTarget'])
     report['paperLedgers'] = [ledger['replay']([observation], capital) for capital in (500, 3000)]
+    report['coreTarget'] = snapshot['coreTarget']
+    report['combinedLedgers'] = [ledger['replay']([observation], capital, core=True)
+                                 for capital in (500, 3000)]
     Path('ml-shadow-observations.jsonl').write_text(json.dumps(observation) + '\n')
     Path('ml-shadow-pilot-report.json').write_text(json.dumps(report, indent=2))
     joblib.dump(dict(model=model, threshold=threshold), 'ml-shadow-2026.joblib')
