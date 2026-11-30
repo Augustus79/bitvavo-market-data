@@ -1,0 +1,22 @@
+name: Historical arbitrage feasibility
+on:
+  push:
+    branches: ['research/historical-backtest-v1']
+    paths: ['research/arbitrage-probe.mjs','.github/workflows/research-arbitrage-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check research/arbitrage-probe.mjs
+      - run: node research/arbitrage-probe.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arbitrage-probe-report
+          path: arbitrage-probe-report.json
