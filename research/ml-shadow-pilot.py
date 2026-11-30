@@ -64,6 +64,13 @@ def main():
         aligned=snapshot['aligned'], threshold=threshold, historical2026=int(selected.sum()),
         universe=len(snapshot['markets']), eligible=sum(row['eligible'] for row in diagnostics),
         scored=len(diagnostics), failures=snapshot['failures'], diagnostics=diagnostics)
+    ledger = __import__('runpy').run_path('research/ml-shadow-ledger.py')
+    ledger['self_test']()
+    observed_at = max((book['observedAt'] for book in books.values()), default=snapshot['started'])
+    observation = dict(at=observed_at, slot=snapshot['slot'], books=books,
+                       signals=[[row['market'], row['score']] for row in diagnostics])
+    report['paperLedgers'] = [ledger['replay']([observation], capital) for capital in (500, 3000)]
+    Path('ml-shadow-observations.jsonl').write_text(json.dumps(observation) + '\n')
     Path('ml-shadow-pilot-report.json').write_text(json.dumps(report, indent=2))
     joblib.dump(dict(model=model, threshold=threshold), 'ml-shadow-2026.joblib')
     print(json.dumps({k:v for k,v in report.items() if k != 'diagnostics'}))
