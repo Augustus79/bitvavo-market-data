@@ -56,6 +56,13 @@ for (const [market, ds] of candles) {
   rows.push([market, f.r1,f.r6,f.r24,Math.log1p(f.volume),Math.log1p(f.vol),f.range,
     b.r1,b.r6,b.r24,b.range,f.r24-b.r24,...e,...be,e[0]-be[0],e[1]-be[1]]);
 }
+const D = 86400000;
+const day = Math.floor(started / D) * D;
+const daily = await get('/BTC-EUR/candles?interval=1d&limit=201&end=' + day);
+const closes = new Map(daily.map(([t, , , , c]) => [Number(t), Number(c)]));
+const priorCloses = Array.from({length: 200}, (_, i) => closes.get(day - (i + 1) * D));
+assert(priorCloses.every(close => Number.isFinite(close) && close > 0), 'Incomplete BTC daily history');
+const coreTarget = [20, 50, 100, 200].filter(n => priorCloses[0] > avg(priorCloses.slice(0, n))).length / 8;
 const books = {};
 const requested = new Set(['BTC-EUR', ...rows.map(row => row[0])]);
 await batched([...requested], async market => {
@@ -67,4 +74,4 @@ await batched([...requested], async market => {
   }
 });
 assert(rows.length > 0 && books['BTC-EUR']?.asks?.length, 'No usable market data');
-fs.writeFileSync('ml-shadow-snapshot.json', JSON.stringify({started, slot, aligned, markets, rows, books, failures}));
+fs.writeFileSync('ml-shadow-snapshot.json', JSON.stringify({started, slot, aligned, markets, rows, books, failures, day, coreTarget}));
