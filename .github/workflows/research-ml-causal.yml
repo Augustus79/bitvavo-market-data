@@ -1,0 +1,36 @@
+name: Historical ML causal audit
+on:
+  push:
+    branches: ['research/historical-backtest-v1']
+    paths: ['research/ml-causal-events.mjs','research/ml-causal.py','.github/workflows/research-ml-causal.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46146959902
+          github-token: ${{ github.token }}
+          pattern: long-history-*
+          path: input
+      - run: node --check research/ml-causal-events.mjs
+      - run: node research/ml-causal-events.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scikit-learn==1.6.1
+      - run: python research/ml-causal.py
+        env:
+          OMP_NUM_THREADS: '2'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ml-causal-report
+          path: ml-causal-report.json
