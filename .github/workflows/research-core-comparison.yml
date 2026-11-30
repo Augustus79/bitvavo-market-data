@@ -1,0 +1,53 @@
+name: BTC core comparison
+on:
+  push:
+    branches: ['research/historical-backtest-v1']
+    paths: ['.github/workflows/research-core-comparison.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46146959902
+          github-token: ${{ github.token }}
+          pattern: long-history-*
+          path: input
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46477490107
+          github-token: ${{ github.token }}
+          name: ml-causal-portfolio-report
+          path: reference
+      - run: node research/core-exposure.mjs > core-exposure.log
+      - run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const core = JSON.parse(fs.readFileSync('core-exposure-report.json')).results;
+          const ml = JSON.parse(fs.readFileSync('reference/ml-causal-portfolio-report.json')).results;
+          const reference = ml.find(r => r.capital === 3000 && r.fee === .006 &&
+            r.slippagePlusSpreadPerOrder === .001 && r.interruptionHaircut === 0);
+          const years = (Date.UTC(2026, 10, 28) - Date.UTC(2022, 0, 1)) / 86400000 / 365.25;
+          const daily = core.filter(r => r.m === 'BTC-EUR' && r.interval === 7 &&
+            ['progressive', 'hold'].includes(r.rule)).map(r => ({
+              rule: r.rule, cost: r.cost, ...r.continuous,
+              annualizedPct: 100 * ((r.continuous.equity / 900) ** (1 / years) - 1)
+            }));
+          assert(daily.length === 6 && reference);
+          const {annualizedPct, hourlyDrawdownPct, closedTrades, finalEquity} = reference;
+          const report = {daily, ml72h: {annualizedPct, hourlyDrawdownPct, closedTrades, finalEquity}};
+          fs.writeFileSync('core-comparison.json', JSON.stringify(report, null, 2));
+          console.log('CORE_COMPARISON', JSON.stringify(report));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core-comparison
+          path: |
+            core-comparison.json
+            core-exposure-report.json
