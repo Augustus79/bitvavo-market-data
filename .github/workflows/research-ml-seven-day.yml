@@ -1,0 +1,42 @@
+name: Historical ML seven-day opportunity
+on:
+  push:
+    branches: ['research/historical-backtest-v1']
+    paths: ['.github/workflows/research-ml-seven-day.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46146959902
+          github-token: ${{ github.token }}
+          pattern: long-history-*
+          path: input
+      - run: node --check research/ml-seven-day-events.mjs
+      - run: node research/ml-seven-day-events.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scikit-learn==1.6.1
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46477490107
+          github-token: ${{ github.token }}
+          name: ml-causal-portfolio-report
+          path: reference
+      - run: python research/ml-seven-day.py
+        env:
+          OMP_NUM_THREADS: '2'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ml-seven-day-report
+          path: ml-seven-day-report.json
