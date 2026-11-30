@@ -1,0 +1,19 @@
+name: Cross-venue spot feasibility
+on:
+  push:
+    branches: ['research/historical-backtest-v1']
+    paths: ['.github/workflows/research-cross-venue.yml']
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: node research/cross-venue.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cross-venue-report
+          path: cross-venue-report.json
