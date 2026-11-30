@@ -1,0 +1,29 @@
+name: Historical triple barrier
+on:
+  push:
+    branches: ['research/historical-backtest-v1']
+    paths: ['research/triple-barrier.mjs','.github/workflows/research-triple-barrier.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46146959902
+          github-token: ${{ github.token }}
+          pattern: long-history-*
+          path: input
+      - run: node --check research/triple-barrier.mjs
+      - run: node research/triple-barrier.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: triple-barrier-report
+          path: triple-barrier-report.json
