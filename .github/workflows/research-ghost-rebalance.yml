@@ -1,0 +1,24 @@
+name: Bitvavo BTC ETH rebalancing
+on:
+  push:
+    branches: ['research/historical-backtest-v1']
+    paths: ['research/ghost-rebalance.mjs', '.github/workflows/research-ghost-rebalance.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46146959902
+          github-token: ${{ github.token }}
+          pattern: long-history-*
+          path: input
+      - run: node research/ghost-rebalance.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghost-rebalance
+          path: ghost-rebalance.json
