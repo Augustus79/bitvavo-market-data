@@ -1,0 +1,30 @@
+name: BTC and ML weekly timing robustness
+on:
+  push:
+    branches: ['research/historical-backtest-v1']
+    paths: ['.github/workflows/research-ghost-offsets.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46146959902
+          github-token: ${{ github.token }}
+          pattern: long-history-*
+          path: input
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46477490107
+          github-token: ${{ github.token }}
+          name: ml-causal-portfolio-report
+          path: reference
+      - run: python research/ghost-offsets.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghost-offsets-report
+          path: ghost-offsets-report.json
