@@ -36,6 +36,15 @@ function simulate(market, rule, fee, offset) {
         desired = held ? price >= avg(closes.slice(0,30))
                        : price > avg(closes) && price < .94*peak20 && recentRebound;
       }
+      if (rule === 'shock') {
+        desired = held ? price < avg(closes.slice(0, 10))
+                       : price / closes[7] - 1 < -.12 && price > closes[1];
+      }
+      if (rule === 'quiet_trend') {
+        const vol = Math.sqrt(avg(closes.slice(0,20).map((c,j)=>Math.log(c/closes[j+1])**2))*365);
+        desired = held ? price > avg(closes.slice(0,60)) && vol < .95
+                       : price > avg(closes) && vol < .55;
+      }
       if (rule === 'sma_cross') {
         const ratio = avg(closes.slice(0, 40)) / avg(closes);
         desired = held ? ratio >= .98 : ratio > 1.02;
@@ -67,7 +76,7 @@ function simulate(market, rule, fee, offset) {
 
 const results = [];
 const median = values => [...values].sort((a,b)=>a-b)[Math.floor(values.length/2)];
-for (const market of markets) for (const rule of ['band','breakout','recovery','sma_cross']) {
+for (const market of markets) for (const rule of ['band','breakout','recovery','sma_cross','shock','quiet_trend']) {
   const base = Array.from({length:7},(_,i)=>simulate(market,rule,.004,i));
   const stress = Array.from({length:7},(_,i)=>simulate(market,rule,.0075,i));
   const summary = {market,rule,base:median(base.map(r=>r.annualized)),
@@ -78,7 +87,7 @@ for (const market of markets) for (const rule of ['band','breakout','recovery','
     summary.fills >= 10 && summary.annual.filter(r=>r>0).length >= 3;
   results.push({summary,base,stress});
 }
-assert(results.length === 8);
+assert(results.length === 12);
 assert(Math.abs(results[0].base[0].equity-5202.374815662917)<1e-6);
 fs.writeFileSync('ghost-screen.json',JSON.stringify(results,null,2));
 console.log('GHOST_SCREEN',JSON.stringify(results.map(r=>r.summary)));
