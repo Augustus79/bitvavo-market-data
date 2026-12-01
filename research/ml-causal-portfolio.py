@@ -46,7 +46,7 @@ def select_signals(rows):
     return sorted(signals, key=lambda signal: (signal[0], -signal[2], signal[1]))
 
 
-def simulate(signals, prices, capital, fee, friction, start=START, end=END, haircut=0, core_targets=None, core_weight=0):
+def simulate(signals, prices, capital, fee, friction, start=START, end=END, haircut=0, core_targets=None, core_weight=0, core_offset=0):
     cash = peak = equity = capital
     core_qty = core_mark = core_cash_flow = 0.
     drawdown = 0
@@ -112,7 +112,7 @@ def simulate(signals, prices, capital, fee, friction, start=START, end=END, hair
                 opening = btc[1]
                 total = sizing_equity + core_qty * opening
                 delta = total * target - core_qty * opening
-                if ((timestamp - start) % (7 * day) == 0 or target == 0) and abs(delta) >= total * .05:
+                if ((timestamp - start) % (7 * day) == core_offset * day or target == 0) and abs(delta) >= total * .05:
                     turnover = 0.
                     if delta < 0:
                         sold = min(core_qty, -delta / opening)
