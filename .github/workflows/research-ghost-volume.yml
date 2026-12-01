@@ -1,0 +1,24 @@
+name: Bitvavo volume confirmation
+on:
+  push:
+    branches: ['research/historical-backtest-v1']
+    paths: ['research/ghost-volume.mjs', '.github/workflows/research-ghost-volume.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46146959902
+          github-token: ${{ github.token }}
+          pattern: long-history-*
+          path: input
+      - run: python research/ghost-volume.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghost-volume
+          path: ghost-volume.json
