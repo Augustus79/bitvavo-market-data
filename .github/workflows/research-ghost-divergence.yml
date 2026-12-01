@@ -1,0 +1,24 @@
+name: Bitvavo divergence recovery
+on:
+  push:
+    branches: ['research/historical-backtest-v1']
+    paths: ['research/ghost-divergence.mjs', '.github/workflows/research-ghost-divergence.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46146959902
+          github-token: ${{ github.token }}
+          pattern: long-history-*
+          path: input
+      - run: python research/ghost-divergence.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghost-divergence
+          path: ghost-divergence.json
