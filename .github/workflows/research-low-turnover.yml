@@ -1,0 +1,24 @@
+name: Low-turnover Bitvavo strategies
+on:
+  push:
+    branches: ['research/historical-backtest-v1']
+    paths: ['.github/workflows/research-low-turnover.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46146959902
+          github-token: ${{ github.token }}
+          pattern: long-history-*
+          path: input
+      - run: node research/low-turnover.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: low-turnover-report
+          path: low-turnover-report.json
