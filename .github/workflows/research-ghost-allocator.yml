@@ -1,0 +1,24 @@
+name: Bitvavo adaptive allocation
+on:
+  push:
+    branches: ['research/historical-backtest-v1']
+    paths: ['.github/workflows/research-ghost-allocator.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46619327847
+          github-token: ${{ github.token }}
+          name: ghost-offsets-report
+          path: reference
+      - run: python research/ghost-allocator.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghost-allocator
+          path: ghost-allocator.json
