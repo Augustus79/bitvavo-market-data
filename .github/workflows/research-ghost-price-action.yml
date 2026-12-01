@@ -1,0 +1,24 @@
+name: Bitvavo price action screen
+on:
+  push:
+    branches: ['research/historical-backtest-v1']
+    paths: ['research/ghost-price-action.mjs', '.github/workflows/research-ghost-price-action.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46146959902
+          github-token: ${{ github.token }}
+          pattern: long-history-*
+          path: input
+      - run: python research/ghost-price-action.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghost-price-action
+          path: ghost-price-action.json
