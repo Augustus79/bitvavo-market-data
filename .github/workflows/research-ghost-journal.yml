@@ -36,6 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           prior=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/research-ghost-journal.yml/runs" -f status=success -f branch=research/historical-backtest-v1 --method GET --jq '.workflow_runs[0].id // empty')
+          prior=${prior:-46931013242}
           if [ -n "$prior" ]; then
             gh run download "$prior" --repo "$GITHUB_REPOSITORY" --name ghost-journal --dir previous
             test -s previous/observations.jsonl
