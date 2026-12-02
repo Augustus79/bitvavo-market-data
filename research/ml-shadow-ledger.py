@@ -26,7 +26,7 @@ def sweep(levels, amount, buy):
     return None
 
 
-def replay(events, capital, core=False):
+def replay(events, capital, core=False, allocation=.5, max_positions=2):
     cash = peak = equity = float(capital)
     positions = {}
     journal = []
@@ -119,9 +119,9 @@ def replay(events, capital, core=False):
                 reason = 'paused'
             elif market in positions or (market == 'BTC-EUR' and core_units > 1e-12):
                 reason = 'same_asset'
-            elif len(positions) >= 2:
+            elif len(positions) >= max_positions:
                 reason = 'position_limit'
-            stake = min(cash, equity / 2)
+            stake = min(cash, equity * allocation)
             book = books.get(market, {})
             fill = sweep(book.get('asks', []), stake / (1 + FEE), True) if stake else None
             if not reason and stake < 10:
@@ -139,7 +139,7 @@ def replay(events, capital, core=False):
                                      stake=stake, mark=mark, stale=not liquidation, lastAt=now)
             journal.append(dict(at=now, market=market, action='entry', stake=stake,
                                 price=value / units, score=score))
-        assert cash >= -1e-8 and len(positions) <= 2
+        assert cash >= -1e-8 and len(positions) <= max_positions
         equity = core_mark + cash + sum(p['mark'] for p in positions.values())
         drawdown = max(drawdown, 1 - equity / peak)
         paused |= drawdown >= .15
