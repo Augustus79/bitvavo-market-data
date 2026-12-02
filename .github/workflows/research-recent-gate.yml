@@ -1,0 +1,39 @@
+name: Bitvavo recent performance gate
+on:
+  push:
+    branches: ['research/historical-backtest-v1']
+    paths: ['.github/workflows/research-recent-gate.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46914116825
+          github-token: ${{ github.token }}
+          name: ghost-delay-report
+          path: reference
+      - run: |
+          python - <<'PY'
+          import json, math
+          from pathlib import Path
+          rows=json.loads(Path('reference/ghost-delay-report.json').read_text())
+          results=[]
+          for r in rows:
+              months=[m for m in sorted(r['monthly']) if '2025-11' <= m <= '2026-10']
+              assert len(months)==12
+              returns=[r['monthly'][m]['returnPct']/100 for m in months]
+              score=100*(math.prod(1+x for x in returns)-1)
+              recent=[t for t in r['trades'] if 1761955200000 <= t['exit'] < 1793491200000]
+              results.append([r['capital'],r['variant'],r['delay'],r['fee'],round(score,4),len(recent),sum(x>0 for x in returns)])
+          assert len(results)==36
+          Path('recent-gate.json').write_text(json.dumps(results,indent=2))
+          print('RECENT_GATE',json.dumps(results))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recent-gate
+          path: recent-gate.json
