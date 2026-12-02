@@ -46,7 +46,7 @@ def select_signals(rows):
     return sorted(signals, key=lambda signal: (signal[0], -signal[2], signal[1]))
 
 
-def simulate(signals, prices, capital, fee, friction, start=START, end=END, haircut=0, core_targets=None, core_weight=0, core_offset=0):
+def simulate(signals, prices, capital, fee, friction, start=START, end=END, haircut=0, core_targets=None, core_weight=0, core_offset=0, allocation=.5, max_positions=2):
     cash = peak = equity = capital
     core_qty = core_mark = core_cash_flow = 0.
     drawdown = 0
@@ -136,14 +136,14 @@ def simulate(signals, prices, capital, fee, friction, start=START, end=END, hair
             if market in active or (market == 'BTC-EUR' and core_qty > 0):
                 refusals['same_asset'] += 1
                 continue
-            if len(active) >= 2:
+            if len(active) >= max_positions:
                 refusals['position_limit'] += 1
                 continue
             bar = prices[market].get(timestamp)
             if bar is None:
                 waiting.append(signal)
                 continue
-            stake = min(cash, sizing_equity * .5)
+            stake = min(cash, sizing_equity * allocation)
             if stake < 10:
                 refusals['insufficient_cash'] += 1
                 continue
@@ -154,7 +154,7 @@ def simulate(signals, prices, capital, fee, friction, start=START, end=END, hair
                                   last=opening, interrupted=False, signal=signal_time,
                                   missing_label=missing_label, entry=timestamp)
             stats['entries'] += 1
-            assert cash >= -1e-8 and len(active) <= 2
+            assert cash >= -1e-8 and len(active) <= max_positions
         pending = waiting
 
         for market, position in list(active.items()):
