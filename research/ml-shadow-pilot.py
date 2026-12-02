@@ -74,6 +74,19 @@ def main():
     report['coreTarget'] = snapshot['coreTarget']
     report['combinedLedgers'] = [ledger['replay']([observation], capital, core=True)
                                  for capital in (500, 3000)]
+    assert isinstance(snapshot['btcUp7d'], bool)
+    filtered = dict(observation, signals=[
+        (market,score) for market,score in observation['signals']
+        if snapshot['btcUp7d'] and snapshot['hourlyTurnover'][market] >= 40000
+    ])
+    report['btcUp7d'] = snapshot['btcUp7d']
+    report['filteredEligible'] = sum(score >= threshold for _,score in filtered['signals'])
+    report['ml4Ledgers'] = [ledger['replay']([observation], c, allocation=.25, max_positions=4)
+                            for c in (500,3000)]
+    report['filteredMl4Ledgers'] = [ledger['replay']([filtered], c, allocation=.25, max_positions=4)
+                                    for c in (500,3000)]
+    observation.update(btcUp7d=snapshot['btcUp7d'], hourlyTurnover=snapshot['hourlyTurnover'],
+                       filteredSignals=filtered['signals'])
     Path('ml-shadow-observations.jsonl').write_text(json.dumps(observation) + '\n')
     Path('ml-shadow-pilot-report.json').write_text(json.dumps(report, indent=2))
     joblib.dump(dict(model=model, threshold=threshold), 'ml-shadow-2026.joblib')
