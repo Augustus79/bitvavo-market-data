@@ -64,7 +64,7 @@ const priorCloses = Array.from({length: 200}, (_, i) => closes.get(day - (i + 1)
 assert(priorCloses.every(close => Number.isFinite(close) && close > 0), 'Incomplete BTC daily history');
 const coreTarget = [20, 50, 100, 200].filter(n => priorCloses[0] > avg(priorCloses.slice(0, n))).length / 8;
 const books = {};
-const requested = new Set(['BTC-EUR', ...rows.map(row => row[0])]);
+const requested = new Set(process.env.GHOST_ALL_BOOKS === '1' ? markets : ['BTC-EUR', ...rows.map(row => row[0])]);
 await batched([...requested], async market => {
   try {
     const book = await get('/' + market + '/book?depth=20');
