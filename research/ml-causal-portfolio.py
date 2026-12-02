@@ -46,14 +46,14 @@ def select_signals(rows):
     return sorted(signals, key=lambda signal: (signal[0], -signal[2], signal[1]))
 
 
-def simulate(signals, prices, capital, fee, friction, start=START, end=END, haircut=0, core_targets=None, core_weight=0, core_offset=0, allocation=.5, max_positions=2):
+def simulate(signals, prices, capital, fee, friction, start=START, end=END, haircut=0, core_targets=None, core_weight=0, core_offset=0, allocation=.5, max_positions=2, entry_delay=0):
     cash = peak = equity = capital
     core_qty = core_mark = core_cash_flow = 0.
     drawdown = 0
     active = {}
     arrivals = defaultdict(list)
     for signal in signals:
-        arrivals[signal[0]].append(signal)
+        arrivals[min(end - HOUR, signal[0] + entry_delay * HOUR)].append(signal)
     pending = []
     stats = Counter()
     refusals = Counter()
