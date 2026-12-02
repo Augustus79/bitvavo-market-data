@@ -1,0 +1,52 @@
+name: Bitvavo persistent filtered ghost
+on:
+  push:
+    branches: ['research/historical-backtest-v1']
+    paths: ['.github/workflows/research-ghost-journal.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: bitvavo-filtered-ghost-journal
+  cancel-in-progress: false
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scikit-learn==1.6.1
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46922208107
+          github-token: ${{ github.token }}
+          name: ml-shadow-readiness
+          path: frozen
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46146959902
+          github-token: ${{ github.token }}
+          pattern: long-history-*
+          path: input
+      - name: Restore prior journal
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prior=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/research-ghost-journal.yml/runs" -f status=success -f branch=research/historical-backtest-v1 --method GET --jq '.workflow_runs[0].id // empty')
+          if [ -n "$prior" ]; then
+            gh run download "$prior" --repo "$GITHUB_REPOSITORY" --name ghost-journal --dir previous
+            test -s previous/observations.jsonl
+          fi
+      - run: node research/ml-shadow-snapshot.mjs
+        env:
+          GHOST_ALL_BOOKS: '1'
+      - run: python research/ghost-journal.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghost-journal
+          path: |
+            observations.jsonl
+            ghost-journal.json
