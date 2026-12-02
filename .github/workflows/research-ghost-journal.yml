@@ -2,7 +2,7 @@ name: Bitvavo persistent filtered ghost
 on:
   push:
     branches: ['research/historical-backtest-v1']
-    paths: ['.github/workflows/research-ghost-journal.yml']
+    paths: ['research/ghost-journal.py', '.github/workflows/research-ghost-journal.yml']
 permissions:
   contents: read
   actions: read
@@ -39,6 +39,7 @@ jobs:
           if [ -n "$prior" ]; then
             gh run download "$prior" --repo "$GITHUB_REPOSITORY" --name ghost-journal --dir previous
             test -s previous/observations.jsonl
+            echo "Restored journal from run $prior"
           fi
       - run: node research/ml-shadow-snapshot.mjs
         env:
