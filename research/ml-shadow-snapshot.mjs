@@ -74,4 +74,4 @@ await batched([...requested], async market => {
   }
 });
 assert(rows.length > 0 && books['BTC-EUR']?.asks?.length, 'No usable market data');
-fs.writeFileSync('ml-shadow-snapshot.json', JSON.stringify({started, slot, aligned, markets, rows, books, failures, day, coreTarget}));
+fs.writeFileSync('ml-shadow-snapshot.json', JSON.stringify({started, slot, aligned, markets, rows, books, failures, day, coreTarget, btcUp7d: be[0] > 0, hourlyTurnover: Object.fromEntries(rows.map(row => [row[0], Math.expm1(row[5])]))}));
