@@ -35,13 +35,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          prior=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/research-ghost-journal.yml/runs" -f status=success -f branch=research/historical-backtest-v1 --method GET --jq '.workflow_runs[0].id // empty')
-          prior=${prior:-46931013242}
-          if [ -n "$prior" ]; then
-            gh run download "$prior" --repo "$GITHUB_REPOSITORY" --name ghost-journal --dir previous
-            test -s previous/observations.jsonl
-            echo "Restored journal from run $prior"
-          fi
+          prior=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name=ghost-journal -f per_page=100 --jq '
+            [.artifacts[] | select(.name == "ghost-journal" and .expired == false and
+              .workflow_run.head_branch == "research/historical-backtest-v1" and
+              .created_at >= "2026-12-02T17:05:16Z")] |
+            sort_by(.created_at, .id) | last | .workflow_run.id // empty')
+          test -n "$prior" || { echo "No verified journal archive found"; exit 1; }
+          gh run download "$prior" --repo "$GITHUB_REPOSITORY" --name ghost-journal --dir previous
+          test -s previous/observations.jsonl
+          echo "Automatically restored journal from run $prior"
       - run: node research/ml-shadow-snapshot.mjs
         env:
           GHOST_ALL_BOOKS: '1'
