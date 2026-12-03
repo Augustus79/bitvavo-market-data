@@ -1,0 +1,63 @@
+name: Bitvavo filtered ghost scheduled
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+  push:
+    branches: ['main']
+    paths: ['.github/workflows/bitvavo-ghost-scheduled.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: bitvavo-filtered-ghost-journal
+  cancel-in-progress: false
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 592383efebea4844e8828351fc796e99c3c36ad1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scikit-learn==1.6.1
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46922208107
+          github-token: ${{ github.token }}
+          name: ml-shadow-readiness
+          path: frozen
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46146959902
+          github-token: ${{ github.token }}
+          pattern: long-history-*
+          path: input
+      - name: Restore prior journal
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prior=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name=ghost-journal -f per_page=100 --jq '
+            [.artifacts[] | select(.name == "ghost-journal" and .expired == false and
+              (.workflow_run.head_branch == "research/historical-backtest-v1" or
+               .workflow_run.head_branch == "main") and
+              .created_at >= "2026-12-02T17:05:16Z")] |
+            sort_by(.created_at, .id) | last | .workflow_run.id // empty')
+          test -n "$prior" || { echo "No verified journal archive found"; exit 1; }
+          gh run download "$prior" --repo "$GITHUB_REPOSITORY" --name ghost-journal --dir previous
+          test -s previous/observations.jsonl
+          echo "Automatically restored journal from run $prior"
+      - run: node research/ml-shadow-snapshot.mjs
+        env:
+          GHOST_ALL_BOOKS: '1'
+      - run: python research/ghost-journal.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghost-journal
+          path: |
+            observations.jsonl
+            ghost-journal.json
