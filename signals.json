@@ -2,8 +2,8 @@
   "engineVersion": "0.6",
   "modelStatus": "experimental-unvalidated",
   "snapshotVersion": "2.2",
-  "snapshotCollectedAt": "2026-12-08T11:40:54.071Z",
-  "analyzedAt": "2026-12-08T11:40:55.668Z",
+  "snapshotCollectedAt": "2026-12-08T11:45:52.579Z",
+  "analyzedAt": "2026-12-08T11:45:54.230Z",
   "snapshotAgeMin": 0.03,
   "snapshotFresh": true,
   "btcRegime": "risk-on",
@@ -27,54 +27,59 @@
     "maxMissingIntervalsRecent": 3,
     "maxGapIntervals": 2
   },
-  "actionable": [
+  "actionable": [],
+  "signals": [
     {
       "market": "SOL-EUR",
-      "action": "BUY",
-      "setupState": "BUY",
-      "family": "confirmed breakout",
-      "contextGrade": "B",
-      "tradeGrade": "A",
-      "contextScore": 7,
-      "score": 9,
-      "trigger": true,
+      "action": "WAIT",
+      "setupState": "ARMED",
+      "family": "mean reversion",
+      "contextGrade": "A",
+      "tradeGrade": null,
+      "contextScore": 8.5,
+      "score": 8.5,
+      "trigger": false,
       "triggerReasons": [
-        "closed-candle range break confirmed",
-        "closed-candle breakout volume confirmed"
+        "downside excess confirmed",
+        "closed 5m reversal confirmed",
+        "reversal volume confirmed"
       ],
-      "blockers": [],
+      "blockers": [
+        "entry trigger absent",
+        "net structural R/R below threshold"
+      ],
       "btcRegime": "risk-on",
-      "entry": 55.676,
-      "stop": 55.62473214285714,
-      "stopMethod": "breakout level - 0.25 ATR",
-      "target": 57.598,
-      "targetMethod": "next 1h structural resistance",
-      "riskPct": 0.09208250797984924,
-      "grossRewardPct": 3.4521158129175893,
-      "roundTripCostPct": 0.5389809334782304,
-      "netRR": 4.62,
-      "suggestedRiskEur": 1.25,
-      "suggestedAmountEur": 198.08,
+      "entry": 55.601,
+      "stop": 54.87577142857143,
+      "stopMethod": "reversal low - 0.20 ATR5",
+      "target": 55.623,
+      "targetMethod": "nearest 15m/1h structural resistance",
+      "riskPct": 1.3043444747910402,
+      "grossRewardPct": 0.039567633675650554,
+      "roundTripCostPct": 0.5569815715866074,
+      "netRR": null,
+      "suggestedRiskEur": null,
+      "suggestedAmountEur": null,
       "candidateScores": {
-        "confirmed breakout": 7,
-        "mean reversion": 7,
+        "mean reversion": 8.5,
         "momentum/relative strength": 5,
-        "trend pullback": 4
+        "trend pullback": 4.5,
+        "confirmed breakout": 3.5
       },
       "metrics": {
         "5m": {
-          "last": 55.683,
-          "lastOpen": 55.629,
+          "last": 55.704,
+          "lastOpen": 55.683,
           "lastBullish": true,
-          "ema20": 55.40457366058547,
-          "ema50": 55.232985024939744,
-          "atr": 0.15900000000000045,
-          "atrPct": 0.2855449598620772,
+          "ema20": 55.43320884061467,
+          "ema50": 55.2521410143132,
+          "atr": 0.16114285714285767,
+          "atrPct": 0.28928417554010066,
           "trend": 1,
           "breakout": false,
           "breakdown": false,
-          "volumeRatio": 0.677689015782699,
-          "high20": 55.741,
+          "volumeRatio": 1.5694817874913043,
+          "high20": 55.779,
           "low20": 54.908,
           "ret1h": null,
           "ret4h": null,
@@ -86,20 +91,20 @@
           }
         },
         "15m": {
-          "last": 55.741,
-          "lastOpen": 55.363,
-          "lastBullish": true,
-          "ema20": 55.17504560181148,
-          "ema50": 55.083113536943934,
-          "atr": 0.28507142857142803,
-          "atrPct": 0.5114214466396871,
+          "last": 55.696,
+          "lastOpen": 55.735,
+          "lastBullish": false,
+          "ema20": 55.224643041805145,
+          "ema50": 55.111454067477176,
+          "atr": 0.28792857142857137,
+          "atrPct": 0.5169645422087248,
           "trend": 1,
-          "breakout": true,
+          "breakout": false,
           "breakdown": false,
-          "volumeRatio": 4.597132401500927,
-          "high20": 55.696,
+          "volumeRatio": 1.1517699639695618,
+          "high20": 55.741,
           "low20": 54.331,
-          "ret1h": 1.0587958010769318,
+          "ret1h": 1.2893956753414373,
           "ret4h": null,
           "quality": {
             "ok": true,
@@ -131,12 +136,12 @@
             "maxGapIntervals": 0
           }
         },
-        "relative1hVsBTC": 0.2825755371620421,
+        "relative1hVsBTC": 0.03575737405571311,
         "relative4hVsBTC": 0.35495127956777284,
         "book": {
-          "imbalance": -0.5198518997450833,
-          "bidDepth10": 67370.56311414021,
-          "askDepth10": 213253.5321530173,
+          "imbalance": 0.06547365240936134,
+          "bidDepth10": 112740.74890525731,
+          "askDepth10": 98884.8481244131,
           "levels": {
             "bids": 10,
             "asks": 10
@@ -164,64 +169,360 @@
         }
       },
       "reasons": [
-        "15m breakout",
-        "15m volume confirmation",
-        "15m structure aligned",
+        "not extended in 1h uptrend",
+        "downside excess vs 15m ATR",
+        "5m reversal",
+        "reclaimed 5m EMA20",
+        "reversal volume",
         "tight spread"
       ]
-    }
-  ],
-  "signals": [
+    },
     {
-      "market": "BTC-EUR",
+      "market": "APE-EUR",
       "action": "WAIT",
-      "setupState": "TRIGGERED",
-      "family": "momentum/relative strength",
+      "setupState": "ARMED",
+      "family": "trend pullback",
       "contextGrade": "A",
-      "tradeGrade": "A",
+      "tradeGrade": null,
       "contextScore": 8.5,
-      "score": 10,
-      "trigger": true,
+      "score": 8.5,
+      "trigger": false,
       "triggerReasons": [
-        "multi-timeframe trend aligned",
-        "intraday momentum/relative strength confirmed",
-        "active volume confirmed",
-        "not overextended vs 15m ATR"
+        "pullback zone reached",
+        "closed 5m participation confirmed"
       ],
       "blockers": [
-        "net structural R/R below threshold"
+        "data quality gate failed",
+        "entry trigger absent"
       ],
       "btcRegime": "risk-on",
-      "entry": 44134,
-      "stop": 43918.53571428572,
-      "stopMethod": "nearest 5m/15m pivot support - 0.25 ATR15",
-      "target": 44243,
+      "entry": 0.04139,
+      "stop": 0.040754,
+      "stopMethod": "nearest 5m/15m support - 0.20 ATR15",
+      "target": 0.04521,
       "targetMethod": "nearest 15m/1h structural resistance",
-      "riskPct": 0.48820475305724065,
-      "grossRewardPct": 0.24697512122173382,
-      "roundTripCostPct": 0.5322658524703456,
-      "netRR": null,
-      "suggestedRiskEur": 1.25,
+      "riskPct": 1.5366030442135892,
+      "grossRewardPct": 9.229282435370854,
+      "roundTripCostPct": 0.6961183016813982,
+      "netRR": 3.82,
+      "suggestedRiskEur": null,
       "suggestedAmountEur": null,
       "candidateScores": {
-        "momentum/relative strength": 8.5,
-        "trend pullback": 7,
-        "mean reversion": 7,
-        "confirmed breakout": 5.5
+        "trend pullback": 8.5,
+        "momentum/relative strength": 7,
+        "confirmed breakout": 3,
+        "mean reversion": 3
       },
       "metrics": {
         "5m": {
-          "last": 44153,
-          "lastOpen": 44087,
+          "last": 0.04162,
+          "lastOpen": 0.0417,
+          "lastBullish": false,
+          "ema20": 0.041138971328410365,
+          "ema50": 0.04137559660215521,
+          "atr": 0.00033857142857142815,
+          "atrPct": 0.8134825290039119,
+          "trend": 0,
+          "breakout": false,
+          "breakdown": false,
+          "volumeRatio": 0.9926683573123298,
+          "high20": 0.04194,
+          "low20": 0.04031,
+          "ret1h": null,
+          "ret4h": null,
+          "quality": {
+            "ok": true,
+            "count": 119,
+            "missingIntervals": 0,
+            "maxGapIntervals": 0
+          }
+        },
+        "15m": {
+          "last": 0.04164,
+          "lastOpen": 0.04083,
           "lastBullish": true,
-          "ema20": 43970.919059210595,
-          "ema50": 43880.76008753622,
-          "atr": 111.71428571428571,
-          "atrPct": 0.25301629722620367,
+          "ema20": 0.04135754463587763,
+          "ema50": 0.039869797200821185,
+          "atr": 0.00108,
+          "atrPct": 2.593659942363112,
           "trend": 1,
           "breakout": false,
           "breakdown": false,
-          "volumeRatio": 1.4219765976345649,
+          "volumeRatio": 1.1296223582176865,
+          "high20": 0.04567,
+          "low20": 0.04031,
+          "ret1h": 1.9089574155653524,
+          "ret4h": null,
+          "quality": {
+            "ok": true,
+            "count": 119,
+            "missingIntervals": 0,
+            "maxGapIntervals": 0
+          }
+        },
+        "1h": {
+          "last": 0.04076,
+          "lastOpen": 0.04174,
+          "lastBullish": false,
+          "ema20": 0.03852477148869075,
+          "ema50": 0.03679500940980769,
+          "atr": 0.0018171428571428564,
+          "atrPct": 4.458152250105144,
+          "trend": 1,
+          "breakout": false,
+          "breakdown": false,
+          "volumeRatio": 1.2455349355330045,
+          "high20": 0.04657,
+          "low20": 0.03276,
+          "ret1h": null,
+          "ret4h": -5.996309963099642,
+          "quality": {
+            "ok": false,
+            "count": 119,
+            "missingIntervals": 6,
+            "maxGapIntervals": 2
+          }
+        },
+        "relative1hVsBTC": 0.6553191142796282,
+        "relative4hVsBTC": -6.062533616361728,
+        "book": {
+          "imbalance": -0.3133422211228491,
+          "bidDepth10": 3366.9050701161177,
+          "askDepth10": 6439.741482761532,
+          "levels": {
+            "bids": 10,
+            "asks": 10
+          }
+        }
+      },
+      "dataQuality": {
+        "5m": {
+          "ok": true,
+          "count": 119,
+          "missingIntervals": 0,
+          "maxGapIntervals": 0
+        },
+        "15m": {
+          "ok": true,
+          "count": 119,
+          "missingIntervals": 0,
+          "maxGapIntervals": 0
+        },
+        "1h": {
+          "ok": false,
+          "count": 119,
+          "missingIntervals": 6,
+          "maxGapIntervals": 2
+        }
+      },
+      "reasons": [
+        "1h uptrend",
+        "15m uptrend",
+        "15m pullback near EMA20",
+        "5m holding/recovering",
+        "5m participation adequate"
+      ]
+    },
+    {
+      "market": "PORTAL-EUR",
+      "action": "WAIT",
+      "setupState": "ARMED",
+      "family": "momentum/relative strength",
+      "contextGrade": "B",
+      "tradeGrade": null,
+      "contextScore": 7.5,
+      "score": 7.5,
+      "trigger": false,
+      "triggerReasons": [
+        "multi-timeframe trend aligned",
+        "intraday momentum/relative strength confirmed",
+        "active volume confirmed"
+      ],
+      "blockers": [
+        "data quality gate failed",
+        "entry trigger absent",
+        "net structural R/R below threshold"
+      ],
+      "btcRegime": "risk-on",
+      "entry": 0.012264,
+      "stop": 0.011060571428571428,
+      "stopMethod": "nearest 5m/15m pivot support - 0.25 ATR15",
+      "target": 0.012343,
+      "targetMethod": "nearest 15m/1h structural resistance",
+      "riskPct": 9.812692200167744,
+      "grossRewardPct": 0.6441617742987541,
+      "roundTripCostPct": 0.995857545666297,
+      "netRR": null,
+      "suggestedRiskEur": null,
+      "suggestedAmountEur": null,
+      "candidateScores": {
+        "momentum/relative strength": 7.5,
+        "trend pullback": 5.5,
+        "mean reversion": 5.5,
+        "confirmed breakout": 2
+      },
+      "metrics": {
+        "5m": {
+          "last": 0.0121,
+          "lastOpen": 0.011274,
+          "lastBullish": true,
+          "ema20": 0.01140813380151342,
+          "ema50": 0.011083445124406005,
+          "atr": 0.00020607142857142872,
+          "atrPct": 1.7030696576151134,
+          "trend": 1,
+          "breakout": false,
+          "breakdown": false,
+          "volumeRatio": 1.3700777454945972,
+          "high20": 0.012343,
+          "low20": 0.011157,
+          "ret1h": null,
+          "ret4h": null,
+          "quality": {
+            "ok": false,
+            "count": 119,
+            "missingIntervals": 9,
+            "maxGapIntervals": 1
+          }
+        },
+        "15m": {
+          "last": 0.0122,
+          "lastOpen": 0.011267,
+          "lastBullish": true,
+          "ema20": 0.01105849704890612,
+          "ema50": 0.010609238047629857,
+          "atr": 0.00042571428571428594,
+          "atrPct": 3.489461358313819,
+          "trend": 1,
+          "breakout": false,
+          "breakdown": false,
+          "volumeRatio": 1.194443038401738,
+          "high20": 0.012343,
+          "low20": 0.01006,
+          "ret1h": 3.3985931011102664,
+          "ret4h": null,
+          "quality": {
+            "ok": true,
+            "count": 119,
+            "missingIntervals": 0,
+            "maxGapIntervals": 0
+          }
+        },
+        "1h": {
+          "last": 0.01153,
+          "lastOpen": 0.011301,
+          "lastBullish": true,
+          "ema20": 0.010268409189513755,
+          "ema50": 0.009735801838673463,
+          "atr": 0.0005907857142857142,
+          "atrPct": 5.12390038409119,
+          "trend": 1,
+          "breakout": false,
+          "breakdown": false,
+          "volumeRatio": 4.030193406404996,
+          "high20": 0.011713,
+          "low20": 0.008717,
+          "ret1h": null,
+          "ret4h": 13.383813550988311,
+          "quality": {
+            "ok": true,
+            "count": 119,
+            "missingIntervals": 1,
+            "maxGapIntervals": 1
+          }
+        },
+        "relative1hVsBTC": 2.144954799824542,
+        "relative4hVsBTC": 13.317589897726226,
+        "book": {
+          "imbalance": -0.13632919066550783,
+          "bidDepth10": 5748.661378422505,
+          "askDepth10": 7563.497180814151,
+          "levels": {
+            "bids": 10,
+            "asks": 10
+          }
+        }
+      },
+      "dataQuality": {
+        "5m": {
+          "ok": false,
+          "count": 119,
+          "missingIntervals": 9,
+          "maxGapIntervals": 1
+        },
+        "15m": {
+          "ok": true,
+          "count": 119,
+          "missingIntervals": 0,
+          "maxGapIntervals": 0
+        },
+        "1h": {
+          "ok": true,
+          "count": 119,
+          "missingIntervals": 1,
+          "maxGapIntervals": 1
+        }
+      },
+      "reasons": [
+        "1h uptrend",
+        "15m uptrend",
+        "5m aligned",
+        "1h relative strength vs BTC",
+        "4h relative strength vs BTC",
+        "active volume",
+        "wide spread"
+      ]
+    },
+    {
+      "market": "BTC-EUR",
+      "action": "WAIT",
+      "setupState": "ARMED",
+      "family": "momentum/relative strength",
+      "contextGrade": "B",
+      "tradeGrade": null,
+      "contextScore": 7,
+      "score": 7,
+      "trigger": false,
+      "triggerReasons": [
+        "multi-timeframe trend aligned",
+        "intraday momentum/relative strength confirmed",
+        "not overextended vs 15m ATR"
+      ],
+      "blockers": [
+        "entry trigger absent",
+        "net structural R/R below threshold"
+      ],
+      "btcRegime": "risk-on",
+      "entry": 44128,
+      "stop": 43977.69642857143,
+      "stopMethod": "nearest 5m/15m pivot support - 0.25 ATR15",
+      "target": 44243,
+      "targetMethod": "nearest 15m/1h structural resistance",
+      "riskPct": 0.3406081658551769,
+      "grossRewardPct": 0.260605511240029,
+      "roundTripCostPct": 0.5413313163590214,
+      "netRR": null,
+      "suggestedRiskEur": null,
+      "suggestedAmountEur": null,
+      "candidateScores": {
+        "momentum/relative strength": 7,
+        "trend pullback": 6.5,
+        "mean reversion": 5.5,
+        "confirmed breakout": 3.5
+      },
+      "metrics": {
+        "5m": {
+          "last": 44175,
+          "lastOpen": 44149,
+          "lastBullish": true,
+          "ema20": 43990.377536623135,
+          "ema50": 43892.25610676529,
+          "atr": 113.85714285714286,
+          "atrPct": 0.2577411270110761,
+          "trend": 1,
+          "breakout": false,
+          "breakdown": false,
+          "volumeRatio": 0.24940813385613067,
           "high20": 44200,
           "low20": 43544,
           "ret1h": null,
@@ -234,20 +535,20 @@
           }
         },
         "15m": {
-          "last": 44142,
-          "lastOpen": 44033,
+          "last": 44180,
+          "lastOpen": 44144,
           "lastBullish": true,
-          "ema20": 43840.15425927668,
-          "ema50": 43734.28214611293,
-          "atr": 229.85714285714286,
-          "atrPct": 0.5207220852184832,
+          "ema20": 43872.661103434555,
+          "ema50": 43754.51765350853,
+          "atr": 229.21428571428572,
+          "atrPct": 0.5188191166009184,
           "trend": 1,
           "breakout": false,
           "breakdown": false,
-          "volumeRatio": 1.6008619423795296,
+          "volumeRatio": 0.8200701601736934,
           "high20": 44255,
           "low20": 43501,
-          "ret1h": 0.7762202639148897,
+          "ret1h": 1.2536383012857242,
           "ret4h": null,
           "quality": {
             "ok": true,
@@ -282,9 +583,9 @@
         "relative1hVsBTC": 0,
         "relative4hVsBTC": 0,
         "book": {
-          "imbalance": -0.2994823011261373,
-          "bidDepth10": 89854.07069079,
-          "askDepth10": 166682.11914492003,
+          "imbalance": -0.39628451261837555,
+          "bidDepth10": 87719.58722466,
+          "askDepth10": 202879.5080714,
           "levels": {
             "bids": 10,
             "asks": 10
@@ -316,59 +617,59 @@
         "15m uptrend",
         "5m aligned",
         "positive 1h/4h momentum",
-        "active volume",
         "tight spread"
       ]
     },
     {
       "market": "XRP-EUR",
       "action": "WAIT",
-      "setupState": "TRIGGERED",
-      "family": "confirmed breakout",
-      "contextGrade": "A",
-      "tradeGrade": "A",
-      "contextScore": 8.5,
-      "score": 10,
-      "trigger": true,
+      "setupState": "ARMED",
+      "family": "trend pullback",
+      "contextGrade": "B",
+      "tradeGrade": null,
+      "contextScore": 7,
+      "score": 7,
+      "trigger": false,
       "triggerReasons": [
-        "closed-candle range break confirmed",
-        "closed-candle breakout volume confirmed"
+        "closed 5m recovery candle confirmed",
+        "closed 5m participation confirmed"
       ],
       "blockers": [
+        "entry trigger absent",
         "net structural R/R below threshold"
       ],
       "btcRegime": "risk-on",
-      "entry": 0.7367,
-      "stop": 0.7351005357142857,
-      "stopMethod": "breakout level - 0.25 ATR",
-      "target": 0.73971,
-      "targetMethod": "next 1h structural resistance",
-      "riskPct": 0.2171120246659883,
-      "grossRewardPct": 0.40857879733948105,
-      "roundTripCostPct": 0.5313574138551321,
+      "entry": 0.73601,
+      "stop": 0.7333395714285714,
+      "stopMethod": "nearest 5m/15m support - 0.20 ATR15",
+      "target": 0.73733,
+      "targetMethod": "nearest 15m/1h structural resistance",
+      "riskPct": 0.36282503925607384,
+      "grossRewardPct": 0.17934538932894767,
+      "roundTripCostPct": 0.43135868642197617,
       "netRR": null,
-      "suggestedRiskEur": 1.25,
+      "suggestedRiskEur": null,
       "suggestedAmountEur": null,
       "candidateScores": {
-        "confirmed breakout": 8.5,
         "trend pullback": 7,
         "momentum/relative strength": 7,
-        "mean reversion": 7
+        "mean reversion": 7,
+        "confirmed breakout": 5.5
       },
       "metrics": {
         "5m": {
-          "last": 0.73723,
-          "lastOpen": 0.73806,
-          "lastBullish": false,
-          "ema20": 0.734019869952525,
-          "ema50": 0.7319310690221852,
-          "atr": 0.0019928571428571135,
-          "atrPct": 0.2703168811438918,
+          "last": 0.73689,
+          "lastOpen": 0.73687,
+          "lastBullish": true,
+          "ema20": 0.7342935609632467,
+          "ema50": 0.7321282761591917,
+          "atr": 0.0020371428571428324,
+          "atrPct": 0.27645141841290183,
           "trend": 1,
           "breakout": false,
           "breakdown": false,
-          "volumeRatio": 1.7109645480053899,
-          "high20": 0.73807,
+          "volumeRatio": 3.66957644621962,
+          "high20": 0.73916,
           "low20": 0.72804,
           "ret1h": null,
           "ret4h": null,
@@ -380,20 +681,20 @@
           }
         },
         "15m": {
-          "last": 0.73733,
-          "lastOpen": 0.73398,
-          "lastBullish": true,
-          "ema20": 0.7311528513447294,
-          "ema50": 0.7294122304192711,
-          "atr": 0.0031178571428571483,
-          "atrPct": 0.42285776285477983,
+          "last": 0.73678,
+          "lastOpen": 0.73735,
+          "lastBullish": false,
+          "ema20": 0.7316930370857934,
+          "ema50": 0.7297521811938189,
+          "atr": 0.0032021428571428596,
+          "atrPct": 0.43461316229306707,
           "trend": 1,
-          "breakout": true,
+          "breakout": false,
           "breakdown": false,
-          "volumeRatio": 2.993265538919435,
-          "high20": 0.73588,
+          "volumeRatio": 3.9525858819610513,
+          "high20": 0.73733,
           "low20": 0.72493,
-          "ret1h": 0.9640006025003829,
+          "ret1h": 1.002097413190404,
           "ret4h": null,
           "quality": {
             "ok": true,
@@ -425,301 +726,12 @@
             "maxGapIntervals": 0
           }
         },
-        "relative1hVsBTC": 0.18778033858549315,
+        "relative1hVsBTC": -0.25154088809532027,
         "relative4hVsBTC": 0.16750743297238194,
         "book": {
-          "imbalance": -0.26132352252719854,
-          "bidDepth10": 93622.67023027995,
-          "askDepth10": 159864.9473816595,
-          "levels": {
-            "bids": 10,
-            "asks": 10
-          }
-        }
-      },
-      "dataQuality": {
-        "5m": {
-          "ok": true,
-          "count": 119,
-          "missingIntervals": 0,
-          "maxGapIntervals": 0
-        },
-        "15m": {
-          "ok": true,
-          "count": 119,
-          "missingIntervals": 0,
-          "maxGapIntervals": 0
-        },
-        "1h": {
-          "ok": true,
-          "count": 119,
-          "missingIntervals": 0,
-          "maxGapIntervals": 0
-        }
-      },
-      "reasons": [
-        "1h trend supports breakout",
-        "15m breakout",
-        "15m volume confirmation",
-        "15m structure aligned",
-        "tight spread"
-      ]
-    },
-    {
-      "market": "SOL-EUR",
-      "action": "BUY",
-      "setupState": "BUY",
-      "family": "confirmed breakout",
-      "contextGrade": "B",
-      "tradeGrade": "A",
-      "contextScore": 7,
-      "score": 9,
-      "trigger": true,
-      "triggerReasons": [
-        "closed-candle range break confirmed",
-        "closed-candle breakout volume confirmed"
-      ],
-      "blockers": [],
-      "btcRegime": "risk-on",
-      "entry": 55.676,
-      "stop": 55.62473214285714,
-      "stopMethod": "breakout level - 0.25 ATR",
-      "target": 57.598,
-      "targetMethod": "next 1h structural resistance",
-      "riskPct": 0.09208250797984924,
-      "grossRewardPct": 3.4521158129175893,
-      "roundTripCostPct": 0.5389809334782304,
-      "netRR": 4.62,
-      "suggestedRiskEur": 1.25,
-      "suggestedAmountEur": 198.08,
-      "candidateScores": {
-        "confirmed breakout": 7,
-        "mean reversion": 7,
-        "momentum/relative strength": 5,
-        "trend pullback": 4
-      },
-      "metrics": {
-        "5m": {
-          "last": 55.683,
-          "lastOpen": 55.629,
-          "lastBullish": true,
-          "ema20": 55.40457366058547,
-          "ema50": 55.232985024939744,
-          "atr": 0.15900000000000045,
-          "atrPct": 0.2855449598620772,
-          "trend": 1,
-          "breakout": false,
-          "breakdown": false,
-          "volumeRatio": 0.677689015782699,
-          "high20": 55.741,
-          "low20": 54.908,
-          "ret1h": null,
-          "ret4h": null,
-          "quality": {
-            "ok": true,
-            "count": 119,
-            "missingIntervals": 0,
-            "maxGapIntervals": 0
-          }
-        },
-        "15m": {
-          "last": 55.741,
-          "lastOpen": 55.363,
-          "lastBullish": true,
-          "ema20": 55.17504560181148,
-          "ema50": 55.083113536943934,
-          "atr": 0.28507142857142803,
-          "atrPct": 0.5114214466396871,
-          "trend": 1,
-          "breakout": true,
-          "breakdown": false,
-          "volumeRatio": 4.597132401500927,
-          "high20": 55.696,
-          "low20": 54.331,
-          "ret1h": 1.0587958010769318,
-          "ret4h": null,
-          "quality": {
-            "ok": true,
-            "count": 119,
-            "missingIntervals": 0,
-            "maxGapIntervals": 0
-          }
-        },
-        "1h": {
-          "last": 55.316,
-          "lastOpen": 55.334,
-          "lastBullish": false,
-          "ema20": 55.177046022642934,
-          "ema50": 55.497927572991046,
-          "atr": 0.5632142857142851,
-          "atrPct": 1.0181760895839993,
-          "trend": 0,
-          "breakout": false,
-          "breakdown": false,
-          "volumeRatio": 0.5462717508402268,
-          "high20": 57.682,
-          "low20": 53.967,
-          "ret1h": null,
-          "ret4h": 0.42117493282985863,
-          "quality": {
-            "ok": true,
-            "count": 119,
-            "missingIntervals": 0,
-            "maxGapIntervals": 0
-          }
-        },
-        "relative1hVsBTC": 0.2825755371620421,
-        "relative4hVsBTC": 0.35495127956777284,
-        "book": {
-          "imbalance": -0.5198518997450833,
-          "bidDepth10": 67370.56311414021,
-          "askDepth10": 213253.5321530173,
-          "levels": {
-            "bids": 10,
-            "asks": 10
-          }
-        }
-      },
-      "dataQuality": {
-        "5m": {
-          "ok": true,
-          "count": 119,
-          "missingIntervals": 0,
-          "maxGapIntervals": 0
-        },
-        "15m": {
-          "ok": true,
-          "count": 119,
-          "missingIntervals": 0,
-          "maxGapIntervals": 0
-        },
-        "1h": {
-          "ok": true,
-          "count": 119,
-          "missingIntervals": 0,
-          "maxGapIntervals": 0
-        }
-      },
-      "reasons": [
-        "15m breakout",
-        "15m volume confirmation",
-        "15m structure aligned",
-        "tight spread"
-      ]
-    },
-    {
-      "market": "ETH-EUR",
-      "action": "WAIT",
-      "setupState": "ARMED",
-      "family": "momentum/relative strength",
-      "contextGrade": "A",
-      "tradeGrade": null,
-      "contextScore": 8.5,
-      "score": 8.5,
-      "trigger": false,
-      "triggerReasons": [
-        "multi-timeframe trend aligned",
-        "intraday momentum/relative strength confirmed",
-        "active volume confirmed"
-      ],
-      "blockers": [
-        "entry trigger absent",
-        "net structural R/R below threshold"
-      ],
-      "btcRegime": "risk-on",
-      "entry": 1347.7,
-      "stop": 1335.3294642857143,
-      "stopMethod": "nearest 5m/15m pivot support - 0.25 ATR15",
-      "target": 1348,
-      "targetMethod": "nearest 15m/1h structural resistance",
-      "riskPct": 0.9178998081387385,
-      "grossRewardPct": 0.02226014691696628,
-      "roundTripCostPct": 0.5329680636352817,
-      "netRR": null,
-      "suggestedRiskEur": null,
-      "suggestedAmountEur": null,
-      "candidateScores": {
-        "momentum/relative strength": 8.5,
-        "trend pullback": 6.5,
-        "confirmed breakout": 6.5,
-        "mean reversion": 5.5
-      },
-      "metrics": {
-        "5m": {
-          "last": 1347.86,
-          "lastOpen": 1346.79,
-          "lastBullish": true,
-          "ema20": 1339.469874534843,
-          "ema50": 1334.8150485879717,
-          "atr": 3.872857142857145,
-          "atrPct": 0.2873337841361228,
-          "trend": 1,
-          "breakout": false,
-          "breakdown": false,
-          "volumeRatio": 0.49067889565725575,
-          "high20": 1351.47,
-          "low20": 1325.99,
-          "ret1h": null,
-          "ret4h": null,
-          "quality": {
-            "ok": true,
-            "count": 119,
-            "missingIntervals": 0,
-            "maxGapIntervals": 0
-          }
-        },
-        "15m": {
-          "last": 1349.63,
-          "lastOpen": 1342.04,
-          "lastBullish": true,
-          "ema20": 1333.681669250825,
-          "ema50": 1332.949363497424,
-          "atr": 6.682142857142821,
-          "atrPct": 0.49510924158049396,
-          "trend": 1,
-          "breakout": true,
-          "breakdown": false,
-          "volumeRatio": 1.2657466133614816,
-          "high20": 1343.63,
-          "low20": 1318.58,
-          "ret1h": 1.4164625257367962,
-          "ret4h": null,
-          "quality": {
-            "ok": true,
-            "count": 119,
-            "missingIntervals": 0,
-            "maxGapIntervals": 0
-          }
-        },
-        "1h": {
-          "last": 1336.12,
-          "lastOpen": 1330.57,
-          "lastBullish": true,
-          "ema20": 1333.4563824085162,
-          "ema50": 1333.1133199175151,
-          "atr": 12.765000000000018,
-          "atrPct": 0.9553782594377765,
-          "trend": 1,
-          "breakout": false,
-          "breakdown": false,
-          "volumeRatio": 0.41119666259936977,
-          "high20": 1366.6,
-          "low20": 1310.5,
-          "ret1h": null,
-          "ret4h": -0.005987127675509251,
-          "quality": {
-            "ok": true,
-            "count": 119,
-            "missingIntervals": 0,
-            "maxGapIntervals": 0
-          }
-        },
-        "relative1hVsBTC": 0.6402422618219065,
-        "relative4hVsBTC": -0.07221078093759507,
-        "book": {
-          "imbalance": -0.4707382278130855,
-          "bidDepth10": 47140.054058821195,
-          "askDepth10": 130995.0637073385,
+          "imbalance": -0.3300709205459703,
+          "bidDepth10": 82098.32343382173,
+          "askDepth10": 162997.2425049764,
           "levels": {
             "bids": 10,
             "asks": 10
@@ -749,9 +761,8 @@
       "reasons": [
         "1h uptrend",
         "15m uptrend",
-        "5m aligned",
-        "1h relative strength vs BTC",
-        "active volume",
+        "5m holding/recovering",
+        "5m participation adequate",
         "tight spread"
       ]
     },
@@ -766,44 +777,45 @@
       "score": 7,
       "trigger": false,
       "triggerReasons": [
-        "downside excess confirmed"
+        "downside excess confirmed",
+        "closed 5m reversal confirmed"
       ],
       "blockers": [
         "entry trigger absent",
         "net structural R/R below threshold"
       ],
       "btcRegime": "risk-on",
-      "entry": 55.173,
-      "stop": 54.5848,
+      "entry": 55.252,
+      "stop": 54.58327142857143,
       "stopMethod": "reversal low - 0.20 ATR5",
       "target": 55.299,
       "targetMethod": "nearest 15m/1h structural resistance",
-      "riskPct": 1.0661011726750411,
-      "grossRewardPct": 0.2283725735414019,
-      "roundTripCostPct": 0.5535650258762206,
+      "riskPct": 1.2103246424176022,
+      "grossRewardPct": 0.08506479403459972,
+      "roundTripCostPct": 0.5372398190045338,
       "netRR": null,
       "suggestedRiskEur": null,
       "suggestedAmountEur": null,
       "candidateScores": {
         "mean reversion": 7,
-        "momentum/relative strength": 5,
-        "trend pullback": 4,
-        "confirmed breakout": 4
+        "trend pullback": 4.5,
+        "momentum/relative strength": 3.5,
+        "confirmed breakout": 2
       },
       "metrics": {
         "5m": {
-          "last": 55.147,
-          "lastOpen": 55.147,
-          "lastBullish": false,
-          "ema20": 54.96847170935371,
-          "ema50": 54.751998499239825,
-          "atr": 0.17099999999999937,
-          "atrPct": 0.3100803307523517,
+          "last": 55.251,
+          "lastOpen": 55.153,
+          "lastBullish": true,
+          "ema20": 54.995147326748885,
+          "ema50": 54.77187535179057,
+          "atr": 0.17864285714285696,
+          "atrPct": 0.3233296359212629,
           "trend": 1,
           "breakout": false,
           "breakdown": false,
-          "volumeRatio": 0.4405782927839052,
-          "high20": 55.259,
+          "volumeRatio": 0.9392915948403642,
+          "high20": 55.287,
           "low20": 54.619,
           "ret1h": null,
           "ret4h": null,
@@ -815,20 +827,20 @@
           }
         },
         "15m": {
-          "last": 55.191,
-          "lastOpen": 55.158,
+          "last": 55.251,
+          "lastOpen": 55.134,
           "lastBullish": true,
-          "ema20": 54.67263968545473,
-          "ema50": 54.40936471308372,
-          "atr": 0.33028571428571396,
-          "atrPct": 0.5984412572443224,
+          "ema20": 54.72834067924856,
+          "ema50": 54.44485246877124,
+          "atr": 0.336,
+          "atrPct": 0.6081337894336755,
           "trend": 1,
           "breakout": false,
           "breakdown": false,
-          "volumeRatio": 1.6726430632594531,
+          "volumeRatio": 0.7846916062735392,
           "high20": 55.299,
           "low20": 53.861,
-          "ret1h": 0.8515303791685721,
+          "ret1h": 1.0128526244583704,
           "ret4h": null,
           "quality": {
             "ok": true,
@@ -860,12 +872,12 @@
             "maxGapIntervals": 0
           }
         },
-        "relative1hVsBTC": 0.07531011525368236,
+        "relative1hVsBTC": -0.24078567682735375,
         "relative4hVsBTC": 0.7360329223112207,
         "book": {
-          "imbalance": -0.012334195387816554,
-          "bidDepth10": 26700.32355727326,
-          "askDepth10": 27367.202993891282,
+          "imbalance": 0.11260146088376749,
+          "bidDepth10": 25700.578403156484,
+          "askDepth10": 20498.495221539037,
           "levels": {
             "bids": 10,
             "asks": 10
@@ -901,153 +913,7 @@
       ]
     },
     {
-      "market": "MOVR-EUR",
-      "action": "WAIT",
-      "setupState": "ARMED",
-      "family": "mean reversion",
-      "contextGrade": "B",
-      "tradeGrade": null,
-      "contextScore": 7,
-      "score": 7,
-      "trigger": false,
-      "triggerReasons": [
-        "prior weakness confirmed",
-        "downside excess confirmed",
-        "reversal volume confirmed"
-      ],
-      "blockers": [
-        "data quality gate failed",
-        "entry trigger absent"
-      ],
-      "btcRegime": "risk-on",
-      "entry": 0.4578,
-      "stop": 0.45168857142857144,
-      "stopMethod": "reversal low - 0.20 ATR5",
-      "target": 0.4940910836896768,
-      "targetMethod": "15m EMA20 mean-reversion target",
-      "riskPct": 1.3349560007489178,
-      "grossRewardPct": 7.927279093420013,
-      "roundTripCostPct": 0.6830221882172868,
-      "netRR": 3.59,
-      "suggestedRiskEur": null,
-      "suggestedAmountEur": null,
-      "candidateScores": {
-        "mean reversion": 7,
-        "confirmed breakout": 2,
-        "momentum/relative strength": 2,
-        "trend pullback": 1
-      },
-      "metrics": {
-        "5m": {
-          "last": 0.4567,
-          "lastOpen": 0.4594,
-          "lastBullish": false,
-          "ema20": 0.4700932814713829,
-          "ema50": 0.4874887469135161,
-          "atr": 0.006557142857142849,
-          "atrPct": 1.435765898213893,
-          "trend": -1,
-          "breakout": false,
-          "breakdown": false,
-          "volumeRatio": 2.4037203698257636,
-          "high20": 0.4935,
-          "low20": 0.453,
-          "ret1h": null,
-          "ret4h": null,
-          "quality": {
-            "ok": true,
-            "count": 119,
-            "missingIntervals": 0,
-            "maxGapIntervals": 0
-          }
-        },
-        "15m": {
-          "last": 0.4592,
-          "lastOpen": 0.4593,
-          "lastBullish": false,
-          "ema20": 0.4940910836896768,
-          "ema50": 0.5324465123694346,
-          "atr": 0.01238571428571429,
-          "atrPct": 2.6972374315579897,
-          "trend": -1,
-          "breakout": false,
-          "breakdown": false,
-          "volumeRatio": 0.5736099805635025,
-          "high20": 0.5271,
-          "low20": 0.4583,
-          "ret1h": -4.353259737554682,
-          "ret4h": null,
-          "quality": {
-            "ok": false,
-            "count": 117,
-            "missingIntervals": 20,
-            "maxGapIntervals": 5
-          }
-        },
-        "1h": {
-          "last": 0.4647,
-          "lastOpen": 0.4923,
-          "lastBullish": false,
-          "ema20": 0.5547663133718608,
-          "ema50": 0.5901697410736618,
-          "atr": 0.03158571428571429,
-          "atrPct": 6.797011897076456,
-          "trend": -1,
-          "breakout": false,
-          "breakdown": true,
-          "volumeRatio": 2.5972053890051203,
-          "high20": 0.6426,
-          "low20": 0.4757,
-          "ret1h": null,
-          "ret4h": -5.931174089068825,
-          "quality": {
-            "ok": true,
-            "count": 119,
-            "missingIntervals": 3,
-            "maxGapIntervals": 1
-          }
-        },
-        "relative1hVsBTC": -5.129480001469571,
-        "relative4hVsBTC": -5.997397742330911,
-        "book": {
-          "imbalance": 0.11204424753611969,
-          "bidDepth10": 9611.683222001073,
-          "askDepth10": 7674.82897083122,
-          "levels": {
-            "bids": 10,
-            "asks": 10
-          }
-        }
-      },
-      "dataQuality": {
-        "5m": {
-          "ok": true,
-          "count": 119,
-          "missingIntervals": 0,
-          "maxGapIntervals": 0
-        },
-        "15m": {
-          "ok": false,
-          "count": 117,
-          "missingIntervals": 20,
-          "maxGapIntervals": 5
-        },
-        "1h": {
-          "ok": true,
-          "count": 119,
-          "missingIntervals": 3,
-          "maxGapIntervals": 1
-        }
-      },
-      "reasons": [
-        "not extended in 1h uptrend",
-        "15m prior weakness",
-        "downside excess vs 15m ATR",
-        "reversal volume"
-      ]
-    },
-    {
-      "market": "APE-EUR",
+      "market": "ETH-EUR",
       "action": "WAIT",
       "setupState": "WATCH",
       "family": "trend pullback",
@@ -1056,214 +922,68 @@
       "contextScore": 6.5,
       "score": 6.5,
       "trigger": false,
-      "triggerReasons": [
-        "pullback zone reached",
-        "closed 5m participation confirmed"
-      ],
-      "blockers": [
-        "data quality gate failed",
-        "context score below B threshold"
-      ],
-      "btcRegime": "risk-on",
-      "entry": 0.04175,
-      "stop": 0.041386714285714284,
-      "stopMethod": "nearest 5m/15m support - 0.20 ATR15",
-      "target": 0.04521,
-      "targetMethod": "nearest 15m/1h structural resistance",
-      "riskPct": 0.8701454234388473,
-      "grossRewardPct": 8.287425149700592,
-      "roundTripCostPct": 0.5978053457988748,
-      "netRR": 5.24,
-      "suggestedRiskEur": null,
-      "suggestedAmountEur": null,
-      "candidateScores": {
-        "trend pullback": 6.5,
-        "mean reversion": 4.5,
-        "momentum/relative strength": 4,
-        "confirmed breakout": 2
-      },
-      "metrics": {
-        "5m": {
-          "last": 0.04116,
-          "lastOpen": 0.04113,
-          "lastBullish": true,
-          "ema20": 0.04109133531907924,
-          "ema50": 0.041364462709378276,
-          "atr": 0.00032571428571428535,
-          "atrPct": 0.7913369429404405,
-          "trend": 0,
-          "breakout": false,
-          "breakdown": false,
-          "volumeRatio": 1.3085394195823137,
-          "high20": 0.04194,
-          "low20": 0.04031,
-          "ret1h": null,
-          "ret4h": null,
-          "quality": {
-            "ok": true,
-            "count": 119,
-            "missingIntervals": 0,
-            "maxGapIntervals": 0
-          }
-        },
-        "15m": {
-          "last": 0.04088,
-          "lastOpen": 0.04062,
-          "lastBullish": true,
-          "ema20": 0.04132756715329394,
-          "ema50": 0.039805028062757195,
-          "atr": 0.0010664285714285713,
-          "atrPct": 2.608680458484763,
-          "trend": 0,
-          "breakout": false,
-          "breakdown": false,
-          "volumeRatio": 0.506314108557677,
-          "high20": 0.04567,
-          "low20": 0.04031,
-          "ret1h": 0.6896551724137993,
-          "ret4h": null,
-          "quality": {
-            "ok": true,
-            "count": 119,
-            "missingIntervals": 0,
-            "maxGapIntervals": 0
-          }
-        },
-        "1h": {
-          "last": 0.04076,
-          "lastOpen": 0.04174,
-          "lastBullish": false,
-          "ema20": 0.03852477148869075,
-          "ema50": 0.03679500940980769,
-          "atr": 0.0018171428571428564,
-          "atrPct": 4.458152250105144,
-          "trend": 1,
-          "breakout": false,
-          "breakdown": false,
-          "volumeRatio": 1.2455349355330045,
-          "high20": 0.04657,
-          "low20": 0.03276,
-          "ret1h": null,
-          "ret4h": -5.996309963099642,
-          "quality": {
-            "ok": false,
-            "count": 119,
-            "missingIntervals": 6,
-            "maxGapIntervals": 2
-          }
-        },
-        "relative1hVsBTC": -0.08656509150109049,
-        "relative4hVsBTC": -6.062533616361728,
-        "book": {
-          "imbalance": -0.14164419219569455,
-          "bidDepth10": 3182.548580978047,
-          "askDepth10": 4232.90443289293,
-          "levels": {
-            "bids": 10,
-            "asks": 10
-          }
-        }
-      },
-      "dataQuality": {
-        "5m": {
-          "ok": true,
-          "count": 119,
-          "missingIntervals": 0,
-          "maxGapIntervals": 0
-        },
-        "15m": {
-          "ok": true,
-          "count": 119,
-          "missingIntervals": 0,
-          "maxGapIntervals": 0
-        },
-        "1h": {
-          "ok": false,
-          "count": 119,
-          "missingIntervals": 6,
-          "maxGapIntervals": 2
-        }
-      },
-      "reasons": [
-        "1h uptrend",
-        "15m pullback near EMA20",
-        "5m holding/recovering",
-        "5m participation adequate"
-      ]
-    },
-    {
-      "market": "PORTAL-EUR",
-      "action": "WAIT",
-      "setupState": "WATCH",
-      "family": "trend pullback",
-      "contextGrade": null,
-      "tradeGrade": null,
-      "contextScore": 6,
-      "score": 6,
-      "trigger": false,
       "triggerReasons": [],
       "blockers": [
-        "data quality gate failed",
         "context score below B threshold",
         "net structural R/R below threshold"
       ],
       "btcRegime": "risk-on",
-      "entry": 0.01129,
-      "stop": 0.011095299999999999,
+      "entry": 1345.9,
+      "stop": 1335.6682857142857,
       "stopMethod": "nearest 5m/15m support - 0.20 ATR15",
-      "target": 0.011713,
+      "target": 1346.03,
       "targetMethod": "nearest 15m/1h structural resistance",
-      "riskPct": 1.724534986713913,
-      "grossRewardPct": 3.7466784765278986,
-      "roundTripCostPct": 0.6694359952112734,
-      "netRR": 1.29,
+      "riskPct": 0.76021355863841,
+      "grossRewardPct": 0.009658964261823446,
+      "roundTripCostPct": 0.4307430000111443,
+      "netRR": null,
       "suggestedRiskEur": null,
       "suggestedAmountEur": null,
       "candidateScores": {
-        "trend pullback": 6,
-        "momentum/relative strength": 4.5,
-        "confirmed breakout": 3,
-        "mean reversion": 2.5
+        "trend pullback": 6.5,
+        "momentum/relative strength": 5.5,
+        "mean reversion": 5.5,
+        "confirmed breakout": 3.5
       },
       "metrics": {
         "5m": {
-          "last": 0.011265,
-          "lastOpen": 0.011288,
+          "last": 1347.1,
+          "lastOpen": 1347.74,
           "lastBullish": false,
-          "ema20": 0.011335256712821725,
-          "ema50": 0.011043140332324258,
-          "atr": 0.0001507142857142859,
-          "atrPct": 1.3378986747828308,
-          "trend": 0,
-          "breakout": false,
-          "breakdown": false,
-          "volumeRatio": 0.01942458604660639,
-          "high20": 0.012343,
-          "low20": 0.011157,
-          "ret1h": null,
-          "ret4h": null,
-          "quality": {
-            "ok": false,
-            "count": 120,
-            "missingIntervals": 9,
-            "maxGapIntervals": 1
-          }
-        },
-        "15m": {
-          "last": 0.011199,
-          "lastOpen": 0.01132,
-          "lastBullish": false,
-          "ema20": 0.010938112586457544,
-          "ema50": 0.010543124015759103,
-          "atr": 0.0003585000000000003,
-          "atrPct": 3.2011786766675625,
+          "ema20": 1340.1935441781748,
+          "ema50": 1335.287395197581,
+          "atr": 3.8785714285714414,
+          "atrPct": 0.28792008229318106,
           "trend": 1,
           "breakout": false,
           "breakdown": false,
-          "volumeRatio": 0.13243030007733284,
-          "high20": 0.012343,
-          "low20": 0.01006,
-          "ret1h": -6.98504983388704,
+          "volumeRatio": 0.3911231734515414,
+          "high20": 1351.47,
+          "low20": 1325.99,
+          "ret1h": null,
+          "ret4h": null,
+          "quality": {
+            "ok": true,
+            "count": 119,
+            "missingIntervals": 0,
+            "maxGapIntervals": 0
+          }
+        },
+        "15m": {
+          "last": 1347.15,
+          "lastOpen": 1350.05,
+          "lastBullish": false,
+          "ema20": 1334.9627396126732,
+          "ema50": 1333.5717365307692,
+          "atr": 6.658571428571398,
+          "atrPct": 0.49427097417298727,
+          "trend": 1,
+          "breakout": false,
+          "breakdown": false,
+          "volumeRatio": 0.36279760288656354,
+          "high20": 1351.47,
+          "low20": 1318.58,
+          "ret1h": 1.4015490805627362,
           "ret4h": null,
           "quality": {
             "ok": true,
@@ -1273,34 +993,34 @@
           }
         },
         "1h": {
-          "last": 0.01153,
-          "lastOpen": 0.011301,
+          "last": 1336.12,
+          "lastOpen": 1330.57,
           "lastBullish": true,
-          "ema20": 0.010268409189513755,
-          "ema50": 0.009735801838673463,
-          "atr": 0.0005907857142857142,
-          "atrPct": 5.12390038409119,
+          "ema20": 1333.4563824085162,
+          "ema50": 1333.1133199175151,
+          "atr": 12.765000000000018,
+          "atrPct": 0.9553782594377765,
           "trend": 1,
           "breakout": false,
           "breakdown": false,
-          "volumeRatio": 4.030193406404996,
-          "high20": 0.011713,
-          "low20": 0.008717,
+          "volumeRatio": 0.41119666259936977,
+          "high20": 1366.6,
+          "low20": 1310.5,
           "ret1h": null,
-          "ret4h": 13.383813550988311,
+          "ret4h": -0.005987127675509251,
           "quality": {
             "ok": true,
             "count": 119,
-            "missingIntervals": 1,
-            "maxGapIntervals": 1
+            "missingIntervals": 0,
+            "maxGapIntervals": 0
           }
         },
-        "relative1hVsBTC": -7.76127009780193,
-        "relative4hVsBTC": 13.317589897726226,
+        "relative1hVsBTC": 0.14791077927701202,
+        "relative4hVsBTC": -0.07221078093759507,
         "book": {
-          "imbalance": -0.1137075025014078,
-          "bidDepth10": 7081.039119285491,
-          "askDepth10": 8897.97263873007,
+          "imbalance": -0.21889112056734294,
+          "bidDepth10": 41440.889534534595,
+          "askDepth10": 64666.9543927662,
           "levels": {
             "bids": 10,
             "asks": 10
@@ -1309,10 +1029,10 @@
       },
       "dataQuality": {
         "5m": {
-          "ok": false,
-          "count": 120,
-          "missingIntervals": 9,
-          "maxGapIntervals": 1
+          "ok": true,
+          "count": 119,
+          "missingIntervals": 0,
+          "maxGapIntervals": 0
         },
         "15m": {
           "ok": true,
@@ -1323,234 +1043,94 @@
         "1h": {
           "ok": true,
           "count": 119,
-          "missingIntervals": 1,
-          "maxGapIntervals": 1
+          "missingIntervals": 0,
+          "maxGapIntervals": 0
         }
       },
       "reasons": [
         "1h uptrend",
         "15m uptrend",
-        "5m holding/recovering"
-      ]
-    },
-    {
-      "market": "ALGO-EUR",
-      "action": "WAIT",
-      "setupState": "WATCH",
-      "family": "mean reversion",
-      "contextGrade": null,
-      "tradeGrade": null,
-      "contextScore": 5.5,
-      "score": 5.5,
-      "trigger": false,
-      "triggerReasons": [
-        "prior weakness confirmed",
-        "downside excess confirmed"
-      ],
-      "blockers": [
-        "context score below B threshold",
-        "net structural R/R below threshold"
-      ],
-      "btcRegime": "risk-on",
-      "entry": 0.099099,
-      "stop": 0.09816632857142857,
-      "stopMethod": "reversal low - 0.20 ATR5",
-      "target": 0.10011037970254114,
-      "targetMethod": "15m EMA20 mean-reversion target",
-      "riskPct": 0.9411512008914703,
-      "grossRewardPct": 1.0205750840484054,
-      "roundTripCostPct": 0.6481334908446605,
-      "netRR": 0.23,
-      "suggestedRiskEur": null,
-      "suggestedAmountEur": null,
-      "candidateScores": {
-        "mean reversion": 5.5,
-        "trend pullback": 3,
-        "confirmed breakout": 0.5,
-        "momentum/relative strength": 0.5
-      },
-      "metrics": {
-        "5m": {
-          "last": 0.099178,
-          "lastOpen": 0.098958,
-          "lastBullish": true,
-          "ema20": 0.09986102727718349,
-          "ema50": 0.09999050659098153,
-          "atr": 0.000643357142857145,
-          "atrPct": 0.6486893694742231,
-          "trend": -1,
-          "breakout": false,
-          "breakdown": false,
-          "volumeRatio": 0.9522239180890463,
-          "high20": 0.101413,
-          "low20": 0.098295,
-          "ret1h": null,
-          "ret4h": null,
-          "quality": {
-            "ok": true,
-            "count": 119,
-            "missingIntervals": 0,
-            "maxGapIntervals": 0
-          }
-        },
-        "15m": {
-          "last": 0.099828,
-          "lastOpen": 0.100484,
-          "lastBullish": false,
-          "ema20": 0.10011037970254114,
-          "ema50": 0.10116357473427563,
-          "atr": 0.0012156428571428585,
-          "atrPct": 1.2177373654113661,
-          "trend": -1,
-          "breakout": false,
-          "breakdown": false,
-          "volumeRatio": 0.7479181221355711,
-          "high20": 0.102545,
-          "low20": 0.096238,
-          "ret1h": -0.45371598376593947,
-          "ret4h": null,
-          "quality": {
-            "ok": true,
-            "count": 119,
-            "missingIntervals": 0,
-            "maxGapIntervals": 0
-          }
-        },
-        "1h": {
-          "last": 0.099942,
-          "lastOpen": 0.100252,
-          "lastBullish": false,
-          "ema20": 0.10251337857878574,
-          "ema50": 0.10548476132519354,
-          "atr": 0.002817999999999998,
-          "atrPct": 2.819635388525343,
-          "trend": -1,
-          "breakout": false,
-          "breakdown": false,
-          "volumeRatio": 1.0887018008752407,
-          "high20": 0.10614,
-          "low20": 0.096238,
-          "ret1h": null,
-          "ret4h": -0.8649592318527166,
-          "quality": {
-            "ok": true,
-            "count": 119,
-            "missingIntervals": 0,
-            "maxGapIntervals": 0
-          }
-        },
-        "relative1hVsBTC": -1.229936247680829,
-        "relative4hVsBTC": -0.9311828851148024,
-        "book": {
-          "imbalance": 0.19905617830063316,
-          "bidDepth10": 9214.337385701425,
-          "askDepth10": 6154.979836383163,
-          "levels": {
-            "bids": 10,
-            "asks": 10
-          }
-        }
-      },
-      "dataQuality": {
-        "5m": {
-          "ok": true,
-          "count": 119,
-          "missingIntervals": 0,
-          "maxGapIntervals": 0
-        },
-        "15m": {
-          "ok": true,
-          "count": 119,
-          "missingIntervals": 0,
-          "maxGapIntervals": 0
-        },
-        "1h": {
-          "ok": true,
-          "count": 119,
-          "missingIntervals": 0,
-          "maxGapIntervals": 0
-        }
-      },
-      "reasons": [
-        "not extended in 1h uptrend",
-        "15m prior weakness",
-        "downside excess vs 15m ATR"
+        "5m holding/recovering",
+        "tight spread"
       ]
     },
     {
       "market": "NMR-EUR",
       "action": "WAIT",
       "setupState": "WATCH",
-      "family": "trend pullback",
+      "family": "momentum/relative strength",
       "contextGrade": null,
       "tradeGrade": null,
-      "contextScore": 5,
-      "score": 5,
+      "contextScore": 6,
+      "score": 6,
       "trigger": false,
       "triggerReasons": [
-        "closed 5m recovery candle confirmed"
+        "multi-timeframe trend aligned",
+        "intraday momentum/relative strength confirmed",
+        "not overextended vs 15m ATR"
       ],
       "blockers": [
         "data quality gate failed",
-        "context score below B threshold"
+        "context score below B threshold",
+        "net structural R/R below threshold"
       ],
       "btcRegime": "risk-on",
-      "entry": 7.4257,
-      "stop": 7.0912299999999995,
-      "stopMethod": "nearest 5m/15m support - 0.20 ATR15",
-      "target": 8.1156,
+      "entry": 7.5113,
+      "stop": 7.074351785714286,
+      "stopMethod": "nearest 5m/15m pivot support - 0.25 ATR15",
+      "target": 7.926,
       "targetMethod": "nearest 15m/1h structural resistance",
-      "riskPct": 4.504221824205132,
-      "grossRewardPct": 9.290706600051182,
-      "roundTripCostPct": 0.9538783198088137,
-      "netRR": 1.53,
+      "riskPct": 5.817211591678066,
+      "grossRewardPct": 5.521015004060547,
+      "roundTripCostPct": 0.8553723780186953,
+      "netRR": 0.7,
       "suggestedRiskEur": null,
       "suggestedAmountEur": null,
       "candidateScores": {
-        "trend pullback": 5,
-        "momentum/relative strength": 4.5,
+        "momentum/relative strength": 6,
+        "trend pullback": 5.5,
         "mean reversion": 4,
         "confirmed breakout": 2
       },
       "metrics": {
         "5m": {
-          "last": 7.4477,
-          "lastOpen": 7.2503,
+          "last": 7.4844,
+          "lastOpen": 7.3695,
           "lastBullish": true,
-          "ema20": 7.397640609824101,
-          "ema50": 7.186678619384722,
-          "atr": 0.17755000000000015,
-          "atrPct": 2.383957463377958,
+          "ema20": 7.406606324571506,
+          "ema50": 7.198353967644145,
+          "atr": 0.18617857142857153,
+          "atrPct": 2.487555066920148,
           "trend": 1,
           "breakout": false,
           "breakdown": false,
-          "volumeRatio": 0.4275232155441,
+          "volumeRatio": 1.1903195301747904,
           "high20": 7.926,
           "low20": 7.0367,
           "ret1h": null,
           "ret4h": null,
           "quality": {
             "ok": true,
-            "count": 116,
+            "count": 117,
             "missingIntervals": 0,
             "maxGapIntervals": 0
           }
         },
         "15m": {
-          "last": 7.3742,
-          "lastOpen": 7.5515,
-          "lastBullish": false,
-          "ema20": 7.098204624958081,
-          "ema50": 6.624133163691891,
-          "atr": 0.37535000000000013,
-          "atrPct": 5.090043665753575,
+          "last": 7.4639,
+          "lastOpen": 7.3707,
+          "lastBullish": true,
+          "ema20": 7.133184930993904,
+          "ema50": 6.656933369816214,
+          "atr": 0.36779285714285725,
+          "atrPct": 4.927623054205673,
           "trend": 1,
           "breakout": false,
           "breakdown": false,
-          "volumeRatio": 0.5854382619621582,
+          "volumeRatio": 0.45451848983255444,
           "high20": 8.1156,
-          "low20": 6.3238,
-          "ret1h": 0.616728066584805,
+          "low20": 6.5421,
+          "ret1h": 4.15277060686826,
           "ret4h": null,
           "quality": {
             "ok": false,
@@ -1582,12 +1162,12 @@
             "maxGapIntervals": 1
           }
         },
-        "relative1hVsBTC": -0.1594921973300848,
+        "relative1hVsBTC": 2.899132305582536,
         "relative4hVsBTC": 4.087891258910028,
         "book": {
-          "imbalance": -0.5740922687121562,
-          "bidDepth10": 2301.320564542499,
-          "askDepth10": 8505.341984568091,
+          "imbalance": -0.11378507994842643,
+          "bidDepth10": 6489.569815570028,
+          "askDepth10": 8156.019349623367,
           "levels": {
             "bids": 10,
             "asks": 10
@@ -1597,7 +1177,7 @@
       "dataQuality": {
         "5m": {
           "ok": true,
-          "count": 116,
+          "count": 117,
           "missingIntervals": 0,
           "maxGapIntervals": 0
         },
@@ -1617,8 +1197,302 @@
       "reasons": [
         "1h uptrend",
         "15m uptrend",
-        "5m holding/recovering",
+        "5m aligned",
+        "1h relative strength vs BTC",
+        "4h relative strength vs BTC",
         "wide spread"
+      ]
+    },
+    {
+      "market": "MOVR-EUR",
+      "action": "WAIT",
+      "setupState": "WATCH",
+      "family": "mean reversion",
+      "contextGrade": null,
+      "tradeGrade": null,
+      "contextScore": 6,
+      "score": 6,
+      "trigger": false,
+      "triggerReasons": [
+        "prior weakness confirmed",
+        "downside excess confirmed",
+        "reversal volume confirmed"
+      ],
+      "blockers": [
+        "data quality gate failed",
+        "context score below B threshold"
+      ],
+      "btcRegime": "risk-on",
+      "entry": 0.4533,
+      "stop": 0.44735714285714284,
+      "stopMethod": "reversal low - 0.20 ATR5",
+      "target": 0.4899323043976713,
+      "targetMethod": "15m EMA20 mean-reversion target",
+      "riskPct": 1.311020768333805,
+      "grossRewardPct": 8.081249591368044,
+      "roundTripCostPct": 0.9057321250966912,
+      "netRR": 3.24,
+      "suggestedRiskEur": null,
+      "suggestedAmountEur": null,
+      "candidateScores": {
+        "mean reversion": 6,
+        "confirmed breakout": 1.5,
+        "momentum/relative strength": 1,
+        "trend pullback": 0
+      },
+      "metrics": {
+        "5m": {
+          "last": 0.4522,
+          "lastOpen": 0.4558,
+          "lastBullish": false,
+          "ema20": 0.4683913791602252,
+          "ema50": 0.48607148980884135,
+          "atr": 0.006714285714285708,
+          "atrPct": 1.4848044480950262,
+          "trend": -1,
+          "breakout": false,
+          "breakdown": true,
+          "volumeRatio": 1.7257349033081062,
+          "high20": 0.4927,
+          "low20": 0.453,
+          "ret1h": null,
+          "ret4h": null,
+          "quality": {
+            "ok": true,
+            "count": 119,
+            "missingIntervals": 0,
+            "maxGapIntervals": 0
+          }
+        },
+        "15m": {
+          "last": 0.4506,
+          "lastOpen": 0.459,
+          "lastBullish": false,
+          "ema20": 0.4899323043976713,
+          "ema50": 0.5292368452176921,
+          "atr": 0.011828571428571435,
+          "atrPct": 2.62507133346015,
+          "trend": -1,
+          "breakout": false,
+          "breakdown": true,
+          "volumeRatio": 1.4951868384385274,
+          "high20": 0.5271,
+          "low20": 0.4583,
+          "ret1h": -3.3669311601972964,
+          "ret4h": null,
+          "quality": {
+            "ok": false,
+            "count": 118,
+            "missingIntervals": 19,
+            "maxGapIntervals": 5
+          }
+        },
+        "1h": {
+          "last": 0.4647,
+          "lastOpen": 0.4923,
+          "lastBullish": false,
+          "ema20": 0.5547663133718608,
+          "ema50": 0.5901697410736618,
+          "atr": 0.03158571428571429,
+          "atrPct": 6.797011897076456,
+          "trend": -1,
+          "breakout": false,
+          "breakdown": true,
+          "volumeRatio": 2.5972053890051203,
+          "high20": 0.6426,
+          "low20": 0.4757,
+          "ret1h": null,
+          "ret4h": -5.931174089068825,
+          "quality": {
+            "ok": true,
+            "count": 119,
+            "missingIntervals": 3,
+            "maxGapIntervals": 1
+          }
+        },
+        "relative1hVsBTC": -4.62056946148302,
+        "relative4hVsBTC": -5.997397742330911,
+        "book": {
+          "imbalance": 0.31980763150391606,
+          "bidDepth10": 11706.287530918453,
+          "askDepth10": 6033.096984655504,
+          "levels": {
+            "bids": 10,
+            "asks": 10
+          }
+        }
+      },
+      "dataQuality": {
+        "5m": {
+          "ok": true,
+          "count": 119,
+          "missingIntervals": 0,
+          "maxGapIntervals": 0
+        },
+        "15m": {
+          "ok": false,
+          "count": 118,
+          "missingIntervals": 19,
+          "maxGapIntervals": 5
+        },
+        "1h": {
+          "ok": true,
+          "count": 119,
+          "missingIntervals": 3,
+          "maxGapIntervals": 1
+        }
+      },
+      "reasons": [
+        "not extended in 1h uptrend",
+        "15m prior weakness",
+        "downside excess vs 15m ATR",
+        "reversal volume",
+        "wide spread"
+      ]
+    },
+    {
+      "market": "ALGO-EUR",
+      "action": "WAIT",
+      "setupState": "WATCH",
+      "family": "mean reversion",
+      "contextGrade": null,
+      "tradeGrade": null,
+      "contextScore": 6,
+      "score": 6,
+      "trigger": false,
+      "triggerReasons": [
+        "prior weakness confirmed",
+        "downside excess confirmed"
+      ],
+      "blockers": [
+        "context score below B threshold",
+        "net structural R/R below threshold"
+      ],
+      "btcRegime": "risk-on",
+      "entry": 0.098627,
+      "stop": 0.09816167142857142,
+      "stopMethod": "reversal low - 0.20 ATR5",
+      "target": 0.09998021983712434,
+      "targetMethod": "15m EMA20 mean-reversion target",
+      "riskPct": 0.47180647432101347,
+      "grossRewardPct": 1.3720581961575744,
+      "roundTripCostPct": 0.596941193176066,
+      "netRR": 0.73,
+      "suggestedRiskEur": null,
+      "suggestedAmountEur": null,
+      "candidateScores": {
+        "mean reversion": 6,
+        "trend pullback": 1,
+        "confirmed breakout": 1,
+        "momentum/relative strength": 1
+      },
+      "metrics": {
+        "5m": {
+          "last": 0.09875,
+          "lastOpen": 0.098939,
+          "lastBullish": false,
+          "ema20": 0.09975593780219655,
+          "ema50": 0.09994185927368815,
+          "atr": 0.0006666428571428587,
+          "atrPct": 0.6750813743218822,
+          "trend": -1,
+          "breakout": false,
+          "breakdown": false,
+          "volumeRatio": 0.33725309650958857,
+          "high20": 0.101413,
+          "low20": 0.098295,
+          "ret1h": null,
+          "ret4h": null,
+          "quality": {
+            "ok": true,
+            "count": 120,
+            "missingIntervals": 0,
+            "maxGapIntervals": 0
+          }
+        },
+        "15m": {
+          "last": 0.098748,
+          "lastOpen": 0.099757,
+          "lastBullish": false,
+          "ema20": 0.09998021983712434,
+          "ema50": 0.10106884631332365,
+          "atr": 0.001153428571428573,
+          "atrPct": 1.1680525898535392,
+          "trend": -1,
+          "breakout": false,
+          "breakdown": false,
+          "volumeRatio": 0.7001913798755917,
+          "high20": 0.102383,
+          "low20": 0.096238,
+          "ret1h": -1.4933413137812344,
+          "ret4h": null,
+          "quality": {
+            "ok": true,
+            "count": 120,
+            "missingIntervals": 0,
+            "maxGapIntervals": 0
+          }
+        },
+        "1h": {
+          "last": 0.099942,
+          "lastOpen": 0.100252,
+          "lastBullish": false,
+          "ema20": 0.10251337857878574,
+          "ema50": 0.10548476132519354,
+          "atr": 0.002817999999999998,
+          "atrPct": 2.819635388525343,
+          "trend": -1,
+          "breakout": false,
+          "breakdown": false,
+          "volumeRatio": 1.0887018008752407,
+          "high20": 0.10614,
+          "low20": 0.096238,
+          "ret1h": null,
+          "ret4h": -0.8649592318527166,
+          "quality": {
+            "ok": true,
+            "count": 119,
+            "missingIntervals": 0,
+            "maxGapIntervals": 0
+          }
+        },
+        "relative1hVsBTC": -2.7469796150669588,
+        "relative4hVsBTC": -0.9311828851148024,
+        "book": {
+          "imbalance": 0.020176594055716094,
+          "bidDepth10": 9491.844925381956,
+          "askDepth10": 9116.394041652347,
+          "levels": {
+            "bids": 10,
+            "asks": 10
+          }
+        }
+      },
+      "dataQuality": {
+        "5m": {
+          "ok": true,
+          "count": 120,
+          "missingIntervals": 0,
+          "maxGapIntervals": 0
+        },
+        "15m": {
+          "ok": true,
+          "count": 120,
+          "missingIntervals": 0,
+          "maxGapIntervals": 0
+        },
+        "1h": {
+          "ok": true,
+          "count": 119,
+          "missingIntervals": 0,
+          "maxGapIntervals": 0
+        }
+      },
+      "reasons": [
+        "not extended in 1h uptrend",
+        "15m prior weakness",
+        "downside excess vs 15m ATR",
+        "tight spread"
       ]
     }
   ]
