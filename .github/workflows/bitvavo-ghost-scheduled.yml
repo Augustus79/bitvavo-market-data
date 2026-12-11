@@ -5,13 +5,13 @@ on:
     - cron: '23,53 * * * *'
   workflow_dispatch:
   push:
-    branches: ['main', 'fix/ghost-6h-slot-coverage']
+    branches: ['main']
     paths: ['.github/workflows/bitvavo-ghost-scheduled.yml']
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: ${{ github.ref_name == 'main' && 'bitvavo-filtered-ghost-journal' || format('bitvavo-filtered-ghost-test-{0}', github.ref_name) }}
+  group: bitvavo-filtered-ghost-journal
   cancel-in-progress: false
 jobs:
   observe:
