@@ -1,7 +1,8 @@
 name: Bitvavo filtered ghost scheduled
 on:
   schedule:
-    - cron: '7,37 * * * *'
+    - cron: '3 0,6,12,18 * * *'
+    - cron: '23,53 * * * *'
   workflow_dispatch:
   push:
     branches: ['main']
@@ -19,6 +20,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: 592383efebea4844e8828351fc796e99c3c36ad1
+          persist-credentials: false
+      - name: Check out Ghost scheduling code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: ghost-scheduler-source
+          sparse-checkout: ghost-scheduler
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -51,13 +59,22 @@ jobs:
           gh run download "$prior" --repo "$GITHUB_REPOSITORY" --name ghost-journal --dir previous
           test -s previous/observations.jsonl
           echo "Automatically restored journal from run $prior"
-      - run: node research/ml-shadow-snapshot.mjs
+      - name: Collect Ghost snapshot
+        id: collect
+        continue-on-error: true
+        run: |
+          rm -f ml-shadow-snapshot.json
+          node research/ml-shadow-snapshot.mjs
         env:
           GHOST_ALL_BOOKS: '1'
-      - run: python research/ghost-journal.py
+      - run: python ghost-scheduler-source/ghost-scheduler/journal.py
       - uses: actions/upload-artifact@v4
         with:
           name: ghost-journal
           path: |
             observations.jsonl
             ghost-journal.json
+            ghost-slot-coverage.json
+      - name: Report collection failure after publishing coverage
+        if: steps.collect.outcome == 'failure'
+        run: exit 1
